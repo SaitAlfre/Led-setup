@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import com.ejemplo.pantallasled.mano.LienzoMano?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<!-- «Setear a mano» en una sola pantalla, como el prototipo aprobado (v21): sin desplazar, sin flechitas. -->
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:id="raiz" fx:controller="com.ejemplo.pantallasled.controller.ManoController" styleClass="mano">
+
+    <!-- título: modo + botones de icono -->
+    <HBox styleClass="mano-titulo">
+        <Label text="Setear a mano" styleClass="titulo-simple"/>
+        <HBox styleClass="segmento">
+            <ToggleButton fx:id="btnAutomatico" text="Automático" onAction="#modoAutomatico" styleClass="left-pill"/>
+            <ToggleButton fx:id="btnMouse" text="Con el mouse" onAction="#modoMouse" styleClass="right-pill"/>
+        </HBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnDeshacer" onAction="#deshacer" styleClass="flat,boton-icono">
+            <graphic><FontIcon iconLiteral="fth-rotate-ccw"/></graphic>
+            <tooltip><Tooltip text="Deshacer (Ctrl+Z)"/></tooltip>
+        </Button>
+        <Button fx:id="btnReiniciar" onAction="#reiniciar" styleClass="flat,boton-icono">
+            <graphic><FontIcon iconLiteral="fth-trash-2"/></graphic>
+            <tooltip><Tooltip text="Reiniciar todo"/></tooltip>
+        </Button>
+        <Separator orientation="VERTICAL"/>
+        <Button fx:id="btnAbrir" onAction="#abrirArchivo" styleClass="flat,boton-icono">
+            <graphic><FontIcon iconLiteral="fth-folder"/></graphic>
+            <tooltip><Tooltip text="Abrir mapa desde archivo (Ctrl+O)"/></tooltip>
+        </Button>
+        <Button fx:id="btnGuardarArchivo" onAction="#guardarArchivo" styleClass="flat,boton-icono">
+            <graphic><FontIcon iconLiteral="fth-download"/></graphic>
+            <tooltip><Tooltip text="Guardar mapa en archivo (Ctrl+S). No toca la tarjeta."/></tooltip>
+        </Button>
+        <Button fx:id="btnTraer" onAction="#traer" styleClass="flat,boton-icono">
+            <graphic><FontIcon iconLiteral="fth-monitor"/></graphic>
+            <tooltip><Tooltip text="Traer de la tarjeta: cuántos gabinetes respondieron y su tamaño (lo último que leyó Buscar)"/></tooltip>
+        </Button>
+        <Separator orientation="VERTICAL"/>
+        <Button fx:id="btnRestaurar" onAction="#restaurar" styleClass="flat,boton-icono">
+            <graphic><FontIcon iconLiteral="fth-life-buoy"/></graphic>
+            <tooltip><Tooltip text="Restaurar un respaldo (se escribe en RAM, con confirmación)"/></tooltip>
+        </Button>
+        <Button onAction="#abrirRespaldos" styleClass="flat,boton-icono">
+            <graphic><FontIcon iconLiteral="fth-archive"/></graphic>
+            <tooltip><Tooltip text="Abrir la carpeta de respaldos"/></tooltip>
+        </Button>
+        <Button onAction="#abrirRegistro" styleClass="flat,boton-icono">
+            <graphic><FontIcon iconLiteral="fth-file-text"/></graphic>
+            <tooltip><Tooltip text="Abrir la carpeta del registro"/></tooltip>
+        </Button>
+        <Separator orientation="VERTICAL"/>
+        <Button fx:id="btnAtajos" onAction="#atajos" styleClass="flat,boton-icono">
+            <graphic><FontIcon iconLiteral="fth-help-circle"/></graphic>
+            <tooltip><Tooltip text="Atajos"/></tooltip>
+        </Button>
+    </HBox>
+
+    <!-- barra 1: tamaño, puertos, X/Y -->
+    <HBox styleClass="mano-barra">
+        <Label text="Gabinetes" styleClass="mano-etiqueta"/>
+        <TextField fx:id="txtCols" styleClass="mano-numero"/>
+        <Label text="×" styleClass="mano-etiqueta"/>
+        <TextField fx:id="txtFilas" styleClass="mano-numero"/>
+        <Region minWidth="10"/>
+        <Label text="Píxeles" styleClass="mano-etiqueta"/>
+        <TextField fx:id="txtPw" styleClass="mano-numero"/>
+        <Label text="×" styleClass="mano-etiqueta"/>
+        <TextField fx:id="txtPh" styleClass="mano-numero"/>
+        <Region minWidth="10"/>
+        <Label fx:id="lblPuertoTitulo" text="Empieza en" styleClass="mano-etiqueta"/>
+        <HBox styleClass="segmento">
+            <ToggleButton fx:id="btnPuerto1" onAction="#puerto1" styleClass="left-pill,boton-puerto"/>
+            <ToggleButton fx:id="btnPuerto2" onAction="#puerto2" styleClass="right-pill,boton-puerto"/>
+        </HBox>
+        <Region minWidth="10"/>
+        <CheckBox fx:id="chkXY" text="X/Y"/>
+    </HBox>
+
+    <!-- barra 2: conexión rápida y autocompletar -->
+    <HBox styleClass="mano-barra">
+        <Label text="Conexión rápida" styleClass="mano-etiqueta"/>
+        <HBox fx:id="boxPatrones" styleClass="patrones"/>
+        <Separator orientation="VERTICAL"/>
+        <Button fx:id="btnAutocompletar" text="Autocompletar" onAction="#autocompletar" styleClass="boton-chico">
+            <graphic><FontIcon iconLiteral="fth-zap"/></graphic>
+            <tooltip><Tooltip text="Tecla A: sigue el cable desde el último numerado"/></tooltip>
+        </Button>
+        <Label fx:id="lblPistaAuto" text="Clic en un lugar sin gabinete lo deja vacío" styleClass="mano-etiqueta"/>
+    </HBox>
+
+    <!-- el dibujo -->
+    <VBox styleClass="mano-escenario" VBox.vgrow="ALWAYS">
+        <HBox styleClass="mano-cabeza">
+            <Label fx:id="lblEmisora" styleClass="mano-etiqueta"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblTamano" styleClass="mano-etiqueta,mono"/>
+        </HBox>
+        <StackPane VBox.vgrow="ALWAYS">
+            <LienzoMano fx:id="lienzo"/>
+            <!-- detalle de la comprobación y registro (se abre desde el resultado) -->
+            <VBox fx:id="panelDetalles" styleClass="mano-detalles" visible="false" managed="false"
+                  StackPane.alignment="BOTTOM_RIGHT" maxWidth="560" maxHeight="-Infinity">
+                <HBox alignment="CENTER_LEFT">
+                    <Label fx:id="lblDetallesTitulo" styleClass="paso-titulo"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button onAction="#cerrarDetalles" styleClass="flat,boton-icono">
+                        <graphic><FontIcon iconLiteral="fth-x"/></graphic>
+                    </Button>
+                </HBox>
+                <VBox fx:id="boxComprobacion" spacing="4"/>
+                <Label fx:id="lblNotaDetalles" wrapText="true" styleClass="texto-suave"/>
+                <TextArea fx:id="txtRegistro" editable="false" wrapText="true" prefRowCount="7" styleClass="registro"/>
+            </VBox>
+        </StackPane>
+        <HBox fx:id="lineaEstado" styleClass="mano-linea">
+            <Label fx:id="lblMensaje" wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <HBox fx:id="boxChips" spacing="6" alignment="CENTER_RIGHT"/>
+        </HBox>
+    </VBox>
+
+    <!-- pasos: 1 Setear › 2 Leer y comprobar › Lo vi › 3 Guardar -->
+    <HBox styleClass="mano-pie">
+        <Button fx:id="btnSetear" onAction="#setear" styleClass="boton-paso">
+            <tooltip><Tooltip text="Escribe el mapa en la RAM de la tarjeta, con respaldo antes (Ctrl+Enter)"/></tooltip>
+        </Button>
+        <Label text="›" styleClass="flecha-paso"/>
+        <Button fx:id="btnComprobar" onAction="#comprobar" styleClass="boton-paso">
+            <tooltip><Tooltip text="Solo lee la tarjeta (envía el descubrimiento 0x01000000 = 00): no escribe nada"/></tooltip>
+        </Button>
+        <Label text="›" styleClass="flecha-paso"/>
+        <CheckBox fx:id="chkVisto" text="Lo vi ordenado en el LED"/>
+        <Button fx:id="btnGuardar" onAction="#guardar" styleClass="boton-paso">
+            <tooltip><Tooltip text="Guarda lo que está en RAM en la memoria del procesador. Una sola vez."/></tooltip>
+        </Button>
+        <ProgressIndicator fx:id="progreso" visible="false" managed="false" prefWidth="20" prefHeight="20"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <CheckBox fx:id="chkNoProbado" text="Permitir configuración no probada" visible="false" managed="false">
+            <tooltip><Tooltip text="Solo quedó probado en hardware el caso 1 receptora 128×128 y el 2×2 en el puerto 1."/></tooltip>
+        </CheckBox>
+        <Button fx:id="btnResultado" onAction="#verDetalles" styleClass="chip-resultado" visible="false" managed="false"/>
+    </HBox>
+</VBox>

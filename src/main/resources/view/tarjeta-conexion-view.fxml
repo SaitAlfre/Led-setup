@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<!-- Paso 1: buscar la tarjeta Novastar por USB (solo lectura). Diseño del prototipo aprobado (v21). -->
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ejemplo.pantallasled.controller.ConexionTarjetaController" spacing="12">
+
+    <Label text="Conecta el procesador por USB y pulsa Buscar." styleClass="subtitulo-simple"/>
+
+    <HBox alignment="CENTER_LEFT" spacing="8" styleClass="tarjeta">
+        <ComboBox fx:id="cbPuerto" HBox.hgrow="ALWAYS" maxWidth="Infinity" promptText="Conecta el cable USB"/>
+        <Button fx:id="btnActualizar" minWidth="-Infinity" onAction="#actualizarPuertos" styleClass="flat">
+            <graphic><FontIcon iconLiteral="fth-list"/></graphic>
+            <tooltip><Tooltip text="Volver a listar los puertos USB"/></tooltip>
+        </Button>
+        <Button fx:id="btnBuscar" text="Buscar" minWidth="-Infinity" onAction="#buscar" styleClass="accent,boton-grande">
+            <graphic><FontIcon iconLiteral="fth-search"/></graphic>
+            <tooltip><Tooltip text="Solo lee: envía la orden de descubrimiento (0x01000000 = 00) y lee. No cambia la pantalla. Cierra NovaLCT antes. (B / F5)"/></tooltip>
+        </Button>
+        <ProgressIndicator fx:id="progresoBuscar" visible="false" managed="false" prefWidth="22" prefHeight="22"/>
+    </HBox>
+    <Label fx:id="lblEstadoConexion" styleClass="texto-suave" wrapText="true" text="Cierra NovaLCT y pulsa Buscar."/>
+
+    <!-- «Ups…»: qué pasó y qué hacer -->
+    <VBox fx:id="boxFallo" styleClass="fallo" visible="false" managed="false">
+        <Label fx:id="lblFalloTitulo" styleClass="fallo-titulo" wrapText="true"/>
+        <Label fx:id="lblFalloTexto" wrapText="true"/>
+        <VBox fx:id="boxFalloPasos" spacing="3"/>
+        <HBox>
+            <Button fx:id="btnReintentar" text="Buscar otra vez" onAction="#buscar" styleClass="accent"/>
+        </HBox>
+    </VBox>
+
+    <!-- lo que respondió -->
+    <VBox fx:id="boxResultado" spacing="10" visible="false" managed="false">
+        <HBox styleClass="tarjeta,encontrada" spacing="16" alignment="CENTER_LEFT">
+            <StackPane styleClass="icono-procesador">
+                <FontIcon iconLiteral="fth-cpu"/>
+            </StackPane>
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <VBox>
+                    <Label fx:id="lblDetalle" styleClass="encontrada-titulo"/>
+                    <Label fx:id="lblDonde" styleClass="texto-suave"/>
+                </VBox>
+                <FlowPane fx:id="boxDatos" hgap="10" vgap="8"/>
+                <Label fx:id="lblConsejo" styleClass="texto-suave" wrapText="true"
+                       text="En Windows: escala al 100 % y la misma resolución que entra al procesador."/>
+            </VBox>
+        </HBox>
+        <VBox fx:id="boxComparacion" spacing="6"/>
+        <TitledPane fx:id="paneEquipos" expanded="false" styleClass="equipos">
+            <VBox spacing="6">
+                <GridPane fx:id="tablaEquipos" hgap="18" vgap="4" styleClass="tabla-equipos"/>
+                <Label text="Solo lectura." styleClass="texto-suave"/>
+            </VBox>
+        </TitledPane>
+    </VBox>
+</VBox>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<!-- Pantalla principal: tres cosas, una a la vez (Conectar, Setear con foto, Setear a mano).
+     Atajos: B buscar, F5 actualizar, F foto, M a mano. -->
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.ejemplo.pantallasled.controller.InicioController"
+           styleClass="app" prefWidth="1280.0" prefHeight="820.0">
+
+    <BorderPane>
+        <left>
+            <VBox styleClass="menu-lateral">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <StackPane styleClass="logo"><FontIcon iconLiteral="fth-grid"/></StackPane>
+                    <Label text="LED Setup" styleClass="marca"/>
+                </HBox>
+                <Region minHeight="14"/>
+
+                <ToggleButton fx:id="btnConectar" text="Conectar" styleClass="boton-menu" onAction="#verConectar">
+                    <graphic><FontIcon iconLiteral="fth-link"/></graphic>
+                </ToggleButton>
+                <ToggleButton fx:id="btnFoto" text="Setear con foto" styleClass="boton-menu" onAction="#verFoto">
+                    <graphic><FontIcon iconLiteral="fth-camera"/></graphic>
+                </ToggleButton>
+                <ToggleButton fx:id="btnRango" text="Setear a mano" styleClass="boton-menu" onAction="#verRango">
+                    <graphic><FontIcon iconLiteral="fth-sliders"/></graphic>
+                </ToggleButton>
+
+                <Label fx:id="lblTarjetaMenu" styleClass="menu-estado,texto-suave" wrapText="true"/>
+                <Label fx:id="lblRamMenu" text="●  Cambios en RAM, sin guardar" styleClass="menu-estado,menu-aviso"
+                       wrapText="true" visible="false" managed="false"/>
+
+            </VBox>
+        </left>
+        <center>
+            <StackPane>
+                <!-- 1 Conectar -->
+                <ScrollPane fx:id="paneConectar" fitToWidth="true" styleClass="transparente">
+                    <VBox styleClass="contenido-simple">
+                        <Label text="Conectar" styleClass="titulo-simple"/>
+                        <fx:include source="tarjeta-conexion-view.fxml"/>
+                        <!-- Al encontrar la tarjeta: los dos caminos, grandes -->
+                        <HBox fx:id="boxSiguiente" spacing="14" visible="false" managed="false">
+                            <Button text="Setear con foto" onAction="#verFoto" styleClass="opcion-grande" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+                                <graphic><FontIcon iconLiteral="fth-camera" iconSize="34"/></graphic>
+                            </Button>
+                            <Button text="Setear a mano" onAction="#verRango" styleClass="opcion-grande" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+                                <graphic><FontIcon iconLiteral="fth-sliders" iconSize="34"/></graphic>
+                            </Button>
+                        </HBox>
+                    </VBox>
+                </ScrollPane>
+                <!-- 2 Setear con foto -->
+                <ScrollPane fx:id="paneFoto" fitToWidth="true" styleClass="transparente" visible="false">
+                    <VBox styleClass="contenido-simple">
+                        <Label text="Setear con foto" styleClass="titulo-simple"/>
+                        <fx:include source="camara-view.fxml"/>
+                    </VBox>
+                </ScrollPane>
+                <!-- 3 Setear a mano -->
+                <!-- una sola pantalla, sin desplazar: el dibujo toma todo el alto que queda -->
+                <VBox fx:id="paneRango" styleClass="contenido-mano" visible="false">
+                    <fx:include source="mano-view.fxml" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </StackPane>
+        </center>
+    </BorderPane>
+
+    <VBox fx:id="zonaNotificaciones" spacing="10.0" pickOnBounds="false" alignment="BOTTOM_RIGHT"
+          StackPane.alignment="BOTTOM_RIGHT" maxWidth="-Infinity" maxHeight="-Infinity"
+          styleClass="zona-notificaciones"/>
+</StackPane>

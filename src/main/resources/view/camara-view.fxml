@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<!-- «Setear con foto»: detectar la pantalla con la camara y setearla sin dibujar (100 % sin internet) -->
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ejemplo.pantallasled.controller.CamaraController" styleClass="tarjeta" spacing="10">
+
+    <Label fx:id="lblEstadoCamara" visible="false" managed="false"/>
+
+    <VBox fx:id="boxGuardadas" spacing="6" visible="false" managed="false">
+        <Label text="Pantalla conocida" styleClass="etiqueta"/>
+        <HBox alignment="CENTER_LEFT" spacing="8">
+            <ComboBox fx:id="cbGuardadas" minWidth="300"/>
+            <Button fx:id="btnSetearGuardada" text="Setear esta pantalla" minWidth="-Infinity" onAction="#setearGuardada">
+                <graphic><FontIcon iconLiteral="fth-zap"/></graphic>
+                <tooltip><Tooltip text="Sin numerar ni foto: aplica el mapa guardado en RAM; tú miras el LED y guardas"/></tooltip>
+            </Button>
+        </HBox>
+    </VBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="8">
+        <Label text="Pantalla LED:" styleClass="mini"/>
+        <ComboBox fx:id="cbMonitorLed" minWidth="260"/>
+        <Button text="Identificar" minWidth="-Infinity" onAction="#identificarMonitores" styleClass="flat">
+            <graphic><FontIcon iconLiteral="fth-monitor"/></graphic>
+            <tooltip><Tooltip text="Muestra 3 segundos el número de cada monitor. No escribe en la tarjeta."/></tooltip>
+        </Button>
+    </HBox>
+
+    <CheckBox fx:id="chkNoProbadoCamara" wrapText="true" visible="false" managed="false"
+              text="Entiendo que con varias receptoras esto todavía no se probó en hardware real y quiero probarlo (solo RAM; no se guarda hasta que yo lo pida)."/>
+
+    <!-- Lo de todos los días: cuatro pasos en orden -->
+    <FlowPane hgap="8" vgap="8">
+        <Button fx:id="btnNumerar" text="1  Numerar" minWidth="-Infinity" onAction="#numerar" styleClass="paso-camara">
+            <graphic><FontIcon iconLiteral="fth-hash"/></graphic>
+            <tooltip><Tooltip text="Mapa temporal en RAM (con respaldo): cada gabinete muestra «P:01 #009» y su marca"/></tooltip>
+        </Button>
+        <Button fx:id="btnAbrirFotos" text="2  Abrir foto…" minWidth="-Infinity" onAction="#abrirFotos" styleClass="paso-camara">
+            <graphic><FontIcon iconLiteral="fth-image"/></graphic>
+            <tooltip><Tooltip text="Puedes elegir varias a la vez, en cualquier orden; conviene que se crucen un poco"/></tooltip>
+        </Button>
+        <Button fx:id="btnSetearMapa" text="3  Setear mapa" minWidth="-Infinity" onAction="#setearMapa" styleClass="paso-camara">
+            <graphic><FontIcon iconLiteral="fth-play"/></graphic>
+        </Button>
+        <Button fx:id="btnGuardarCamara" text="4  Guardar" minWidth="-Infinity" onAction="#guardarTarjeta" styleClass="paso-camara">
+            <graphic><FontIcon iconLiteral="fth-save"/></graphic>
+        </Button>
+        <ProgressIndicator fx:id="progresoCamara" visible="false" managed="false" prefWidth="22" prefHeight="22"/>
+    </FlowPane>
+    <FlowPane hgap="8" vgap="8">
+        <Button fx:id="btnCancelarCamara" text="Cancelar y restaurar" minWidth="-Infinity" onAction="#cancelarYRestaurar" styleClass="flat">
+            <graphic><FontIcon iconLiteral="fth-rotate-ccw"/></graphic>
+        </Button>
+        <Button text="Limpiar fotos" minWidth="-Infinity" onAction="#limpiarFotos" styleClass="flat">
+            <graphic><FontIcon iconLiteral="fth-trash-2"/></graphic>
+        </Button>
+        <Button text="Cerrar video del LED" minWidth="-Infinity" onAction="#cerrarVideoLed" styleClass="flat">
+            <graphic><FontIcon iconLiteral="fth-x-square"/></graphic>
+            <tooltip><Tooltip text="Cierra la ventana de numeración/comprobación del monitor de la emisora (igual que Esc). No escribe en la tarjeta."/></tooltip>
+        </Button>
+        <Button fx:id="btnGuardarPantalla" text="Recordar pantalla…" minWidth="-Infinity" onAction="#guardarPantalla" styleClass="flat">
+            <graphic><FontIcon iconLiteral="fth-bookmark"/></graphic>
+        </Button>
+    </FlowPane>
+
+    <!-- Lo que casi no se usa: escondido hasta que se abra -->
+    <TitledPane fx:id="paneOpcionesCamara" text="Opciones" expanded="false" animated="false">
+        <VBox spacing="8">
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label text="Gris de las marcas:" styleClass="mini"/>
+                <Slider fx:id="sldGris" min="70" max="255" value="170" prefWidth="160">
+                    <tooltip><Tooltip text="Baja el gris si la foto sale quemada (brillo alto o sol). Con la numeración en el LED cambia al soltar el control: solo cambia el video, no se escribe en la tarjeta ni se cambia el brillo."/></tooltip>
+                </Slider>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label text="Webcam:" styleClass="mini"/>
+                <ComboBox fx:id="cbWebcam" minWidth="110"/>
+                <Button fx:id="btnWebcam" text="Fotos con webcam" minWidth="-Infinity" onAction="#fotosWebcam">
+                    <graphic><FontIcon iconLiteral="fth-aperture"/></graphic>
+                    <tooltip><Tooltip text="Ráfaga de 5 fotos con distinto gris; basta con que cada marca se vea en una"/></tooltip>
+                </Button>
+                <Button fx:id="btnDestello" text="Buscar faltantes (destello)" minWidth="-Infinity" onAction="#buscarConDestello">
+                    <graphic><FontIcon iconLiteral="fth-sun"/></graphic>
+                    <tooltip><Tooltip text="Con la webcam quieta: enciende solo el gabinete que falta y ve dónde se prendió"/></tooltip>
+                </Button>
+            </HBox>
+        </VBox>
+    </TitledPane>
+
+    <Label fx:id="lblResultado" wrapText="true"/>
+    <VBox fx:id="boxAvisosCamara" spacing="6"/>
+    <!-- Solo aparece si faltan gabinetes en la foto -->
+    <HBox fx:id="boxColocar" alignment="CENTER_LEFT" spacing="8">
+        <Label text="Colocar a mano:" styleClass="mini"/>
+        <ComboBox fx:id="cbFaltantes" minWidth="140" promptText="(no falta ninguno)"/>
+    </HBox>
+    <Canvas fx:id="lienzoMapa" width="760" height="300" visible="false" managed="false"/>
+
+    <TitledPane fx:id="paneDetallesCamara" text="Detalles" expanded="false" animated="false" styleClass="mas-datos">
+        <TextArea fx:id="txtRegistroCamara" editable="false" wrapText="true" prefRowCount="6" styleClass="registro"
+                  visible="false" managed="false"/>
+    </TitledPane>
+</VBox>

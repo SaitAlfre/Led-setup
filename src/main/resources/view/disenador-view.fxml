@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.ejemplo.pantallasled.ui.MapaCableado?>
+<?import com.ejemplo.pantallasled.ui.EditorPiezas?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ejemplo.pantallasled.controller.DisenadorController">
+
+    <!-- ============ Datos de la pantalla (izquierda) ============ -->
+    <left>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="panel-lateral-scroll">
+            <VBox styleClass="panel-lateral">
+                <HBox styleClass="fila-titulo">
+                    <Label text="Tu pantalla" styleClass="titulo-seccion"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblEstado" styleClass="estado-guardado"/>
+                </HBox>
+                <TextField fx:id="txtNombre" promptText="Nombre del proyecto"/>
+
+                <Label text="Módulo LED" styleClass="etiqueta"/>
+                <ComboBox fx:id="cbModulo" maxWidth="Infinity"/>
+                <Label fx:id="lblFicha" styleClass="ficha" wrapText="true"/>
+
+                <Label text="Módulos por gabinete (ancho x alto)" styleClass="etiqueta"/>
+                <GridPane hgap="8">
+                    <columnConstraints><ColumnConstraints percentWidth="50"/><ColumnConstraints percentWidth="50"/></columnConstraints>
+                    <Spinner fx:id="spModX" maxWidth="Infinity" GridPane.columnIndex="0"/>
+                    <Spinner fx:id="spModY" maxWidth="Infinity" GridPane.columnIndex="1"/>
+                </GridPane>
+                <Label fx:id="lblGabinete" styleClass="ficha" wrapText="true"/>
+
+                <Label text="Tarjetas Novastar" styleClass="titulo-seccion,separado"/>
+                <Label text="Emisora / procesador" styleClass="etiqueta"/>
+                <ComboBox fx:id="cbEmisora" maxWidth="Infinity"/>
+                <Label text="Receptora (una por gabinete)" styleClass="etiqueta"/>
+                <ComboBox fx:id="cbReceptora" maxWidth="Infinity"/>
+
+                <VBox fx:id="boxRectangular" spacing="4">
+                    <Label text="Pantalla rectangular" styleClass="titulo-seccion,separado"/>
+                    <GridPane hgap="8" vgap="2">
+                        <columnConstraints><ColumnConstraints percentWidth="50"/><ColumnConstraints percentWidth="50"/></columnConstraints>
+                        <Label text="Ancho (m)" styleClass="mini" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <Label text="Alto (m)" styleClass="mini" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        <Spinner fx:id="spAncho" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <Spinner fx:id="spAlto" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    </GridPane>
+                    <Label text="Sentido del cable" styleClass="etiqueta"/>
+                    <ComboBox fx:id="cbSentido" maxWidth="Infinity"/>
+                    <Label text="Primer gabinete (vista de frente)" styleClass="etiqueta"/>
+                    <ComboBox fx:id="cbEsquina" maxWidth="Infinity"/>
+                </VBox>
+                <Label fx:id="lblModoPiezas" styleClass="ficha" wrapText="true" visible="false" managed="false"
+                       text="Pantalla armada por piezas (lingotes, figuras). La medida y el recorrido del cable se definen en el paso 2, Forma."/>
+
+                <TitledPane text="Más datos (cliente, voltaje, notas)" expanded="false" styleClass="mas-datos">
+                    <VBox spacing="4">
+                        <Label text="Cliente" styleClass="etiqueta"/>
+                        <TextField fx:id="txtCliente" promptText="Opcional"/>
+                        <Label text="Voltaje de la red" styleClass="etiqueta"/>
+                        <ComboBox fx:id="cbVoltaje" maxWidth="Infinity"/>
+                        <Label text="Notas" styleClass="etiqueta"/>
+                        <TextArea fx:id="txtNotas" prefRowCount="3" wrapText="true" promptText="Ubicación, contacto, detalles de la obra..."/>
+                    </VBox>
+                </TitledPane>
+
+                <HBox spacing="8" styleClass="botones">
+                    <Button fx:id="btnGuardar" text="Guardar" onAction="#guardar" styleClass="accent" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <graphic><FontIcon iconLiteral="fth-save"/></graphic>
+                    </Button>
+                    <Button text="Nuevo" onAction="#nuevo" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <graphic><FontIcon iconLiteral="fth-file-plus"/></graphic>
+                    </Button>
+                </HBox>
+                <MenuButton text="Exportar" maxWidth="Infinity">
+                    <graphic><FontIcon iconLiteral="fth-download"/></graphic>
+                    <items>
+                        <MenuItem text="Informe completo (HTML para imprimir o PDF)" onAction="#exportarInforme"/>
+                        <MenuItem text="Imagen del mapa de cableado (PNG)" onAction="#exportarImagen"/>
+                        <MenuItem text="Tabla de receptoras (CSV para Excel)" onAction="#exportarCsv"/>
+                        <MenuItem text="Mapa para Resolume (PNG a resolución exacta)" onAction="#exportarResolume"/>
+                        <MenuItem text="Slices para Resolume (X, Y, ancho y alto de cada pieza)" onAction="#exportarSlices"/>
+                    </items>
+                </MenuButton>
+            </VBox>
+        </ScrollPane>
+    </left>
+
+    <!-- ============ Asistente de 4 pasos (derecha) ============ -->
+    <center>
+        <VBox styleClass="zona-resultados">
+            <GridPane fx:id="gridKpis" hgap="10" styleClass="kpis"/>
+
+            <TabPane fx:id="tabsResultado" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS" styleClass="tabs-resultado,pasos">
+                <!-- Paso 1 -->
+                <Tab text="1  Conectar">
+                    <graphic><FontIcon iconLiteral="fth-link"/></graphic>
+                    <ScrollPane fitToWidth="true" styleClass="transparente">
+                        <VBox styleClass="contenido-tab" spacing="12">
+                            <VBox styleClass="tarjeta" spacing="6">
+                                <Label text="La conexión está en la ventana principal" styleClass="paso-titulo"/>
+                                <Label wrapText="true" styleClass="texto-suave" text="Buscar tarjeta se hace en «1 Conectar» de la ventana principal; lo que encuentre se usa también aquí."/>
+                                <Button text="Ir a Conectar" onAction="#irAConectar">
+                                    <graphic><FontIcon iconLiteral="fth-link"/></graphic>
+                                </Button>
+                            </VBox>
+                            <VBox styleClass="tarjeta" spacing="6">
+                                <Label text="Antes de setear" styleClass="paso-titulo"/>
+                                <Label wrapText="true" text="•  Conecta el procesador o la tarjeta emisora a la laptop por USB y cierra NovaLCT (usa el mismo puerto)."/>
+                                <Label wrapText="true" text="•  Enciende toda la pantalla (breakers y fuentes) y revisa que los cables de red estén puestos."/>
+                                <Label wrapText="true" text="•  Revisa a la izquierda que el módulo, el gabinete y las tarjetas sean los tuyos."/>
+                            </VBox>
+                            <VBox styleClass="tarjeta" spacing="4">
+                                <Label text="Resumen de tu pantalla" styleClass="paso-titulo"/>
+                                <Label fx:id="lblResumen" wrapText="true" styleClass="resumen"/>
+                            </VBox>
+                        </VBox>
+                    </ScrollPane>
+                </Tab>
+
+                <!-- Paso 2 -->
+                <Tab text="2  Forma">
+                    <graphic><FontIcon iconLiteral="fth-grid"/></graphic>
+                    <VBox styleClass="contenido-tab" spacing="10">
+                        <HBox alignment="CENTER_LEFT" spacing="0">
+                            <ToggleButton fx:id="tgVerMapa" text="Mapa de cableado" selected="true" styleClass="left-pill">
+                                <graphic><FontIcon iconLiteral="fth-share-2"/></graphic>
+                            </ToggleButton>
+                            <ToggleButton fx:id="tgVerEditor" text="Dibujar forma (lingotes, figuras)" styleClass="right-pill">
+                                <graphic><FontIcon iconLiteral="fth-edit-2"/></graphic>
+                            </ToggleButton>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <ToggleButton fx:id="tgAtras" text="Ver desde atrás">
+                                <graphic><FontIcon iconLiteral="fth-refresh-cw"/></graphic>
+                            </ToggleButton>
+                        </HBox>
+                        <StackPane VBox.vgrow="ALWAYS">
+                            <HBox fx:id="vistaMapa" spacing="12">
+                                <VBox styleClass="tarjeta" HBox.hgrow="ALWAYS">
+                                    <MapaCableado fx:id="mapa" VBox.vgrow="ALWAYS"/>
+                                    <FlowPane fx:id="leyenda" hgap="12" vgap="4" styleClass="leyenda"/>
+                                    <Label fx:id="lblInfoGabinete" styleClass="texto-suave" wrapText="true"/>
+                                </VBox>
+                                <VBox styleClass="tarjeta,columna-revision">
+                                    <Label text="Revisión" styleClass="titulo-seccion"/>
+                                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" styleClass="transparente">
+                                        <VBox fx:id="boxAlertas" spacing="8"/>
+                                    </ScrollPane>
+                                </VBox>
+                            </HBox>
+                            <EditorPiezas fx:id="editorPiezas" visible="false"/>
+                        </StackPane>
+                    </VBox>
+                </Tab>
+
+                <!-- Paso 3 -->
+                <Tab text="3  Setear">
+                    <graphic><FontIcon iconLiteral="fth-upload"/></graphic>
+                    <ScrollPane fitToWidth="true" styleClass="transparente">
+                        <VBox styleClass="contenido-tab" spacing="10">
+                            <VBox styleClass="tarjeta" spacing="8">
+                                <Label text="Setear este proyecto en la tarjeta" styleClass="paso-titulo"/>
+                                <Label wrapText="true" styleClass="texto-suave" text="Lleva la forma de este proyecto a «3 Setear a mano» de la ventana principal. Allí ves exactamente qué se escribe y confirmas antes de escribir (RAM primero, guardar después). Para setear con foto usa «2 Setear con foto»."/>
+                                <HBox spacing="8">
+                                    <Button fx:id="btnSetearProyecto" text="Setear este proyecto…" styleClass="accent" onAction="#setearEsteProyecto">
+                                        <graphic><FontIcon iconLiteral="fth-upload"/></graphic>
+                                    </Button>
+                                    <Button text="Setear con foto" onAction="#irAFoto">
+                                        <graphic><FontIcon iconLiteral="fth-camera"/></graphic>
+                                    </Button>
+                                </HBox>
+                            </VBox>
+                            <Label text="Alternativa manual: setear con NovaLCT" styleClass="titulo-seccion"/>
+                            <fx:include source="novalct-acciones-view.fxml"/>
+                            <VBox fx:id="boxPasos" spacing="10"/>
+                        </VBox>
+                    </ScrollPane>
+                </Tab>
+
+                <!-- Paso 4 -->
+                <Tab text="4  Verificar">
+                    <graphic><FontIcon iconLiteral="fth-check-circle"/></graphic>
+                    <fx:include source="prueba-fallas-view.fxml"/>
+                </Tab>
+
+                <!-- Extras -->
+                <Tab text="Receptoras">
+                    <VBox styleClass="contenido-tab" spacing="8">
+                        <Label text="Posición de cada tarjeta receptora (para la configuración compleja de NovaLCT). Columna 1 y fila 1 = arriba a la izquierda, vista de frente." styleClass="texto-suave" wrapText="true"/>
+                        <TableView fx:id="tablaReceptoras" VBox.vgrow="ALWAYS"/>
+                    </VBox>
+                </Tab>
+                <Tab text="Materiales">
+                    <ScrollPane fitToWidth="true" styleClass="transparente">
+                        <VBox styleClass="contenido-tab" spacing="12">
+                            <GridPane fx:id="gridMateriales" hgap="12" vgap="12"/>
+                        </VBox>
+                    </ScrollPane>
+                </Tab>
+            </TabPane>
+
+            <HBox styleClass="barra-pasos" alignment="CENTER_LEFT" spacing="10">
+                <Button fx:id="btnAnterior" text="Anterior" onAction="#pasoAnterior">
+                    <graphic><FontIcon iconLiteral="fth-arrow-left"/></graphic>
+                </Button>
+                <Label fx:id="lblPaso" styleClass="texto-suave" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button fx:id="btnSiguiente" text="Siguiente" onAction="#pasoSiguiente" styleClass="accent" contentDisplay="RIGHT">
+                    <graphic><FontIcon iconLiteral="fth-arrow-right"/></graphic>
+                </Button>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

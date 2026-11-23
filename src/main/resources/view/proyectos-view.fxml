@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ejemplo.pantallasled.controller.ProyectosController"
+      styleClass="pagina" spacing="12">
+    <HBox styleClass="fila-titulo" spacing="10">
+        <Label text="Mis proyectos" styleClass="titulo-pagina"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="txtBuscar" promptText="Buscar por nombre o cliente" prefWidth="280"/>
+    </HBox>
+    <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+        <placeholder><Label text="Todavía no hay proyectos guardados"/></placeholder>
+    </TableView>
+    <HBox spacing="8">
+        <Button text="Abrir en el diseñador" onAction="#abrir" styleClass="accent" fx:id="btnAbrir">
+            <graphic><FontIcon iconLiteral="fth-edit"/></graphic>
+        </Button>
+        <Button text="Duplicar" onAction="#duplicar" fx:id="btnDuplicar">
+            <graphic><FontIcon iconLiteral="fth-copy"/></graphic>
+        </Button>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Eliminar" onAction="#eliminar" styleClass="danger" fx:id="btnEliminar">
+            <graphic><FontIcon iconLiteral="fth-trash-2"/></graphic>
+        </Button>
+    </HBox>
+</VBox>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.ejemplo.pantallasled.ui.MapaCableado?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<!-- «Setear a mano»: el rango de la pantalla. Lo escrito pasa al seteo directo de siempre (debajo). -->
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ejemplo.pantallasled.controller.RangoController" styleClass="tarjeta" spacing="12">
+
+    <HBox fx:id="boxOrigen" alignment="CENTER_LEFT" spacing="10" visible="false" managed="false" styleClass="alerta,alerta-aviso">
+        <FontIcon iconLiteral="fth-info"/>
+        <Label fx:id="lblOrigen" wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        <Button text="Volver a mi rango" onAction="#usarRango" minWidth="-Infinity"/>
+    </HBox>
+
+    <GridPane hgap="14" vgap="4">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="25"/><ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/><ColumnConstraints percentWidth="25"/>
+        </columnConstraints>
+        <Label text="Gabinetes a lo ancho" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label text="Gabinetes a lo alto" styleClass="etiqueta" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Píxeles de ancho" styleClass="etiqueta" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <Label text="Píxeles de alto" styleClass="etiqueta" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+        <Spinner fx:id="spColumnas" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <Spinner fx:id="spFilas" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Spinner fx:id="spPxAncho" maxWidth="Infinity" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <Spinner fx:id="spPxAlto" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+        <Label text="Cable" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <Label text="Empieza en" styleClass="etiqueta" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <ComboBox fx:id="cbSentidoRango" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3"/>
+        <ComboBox fx:id="cbEsquinaRango" maxWidth="Infinity" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="3"/>
+    </GridPane>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Button fx:id="btnTomarDeTarjeta" text="Leer de la tarjeta" onAction="#tomarDeTarjeta" minWidth="-Infinity" styleClass="flat">
+            <graphic><FontIcon iconLiteral="fth-download"/></graphic>
+            <tooltip><Tooltip text="Copia el tamaño de la receptora que leyó «Buscar tarjeta» y pone tantos gabinetes como receptoras"/></tooltip>
+        </Button>
+        <Label fx:id="lblRango" styleClass="texto-suave" wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+    </HBox>
+
+    <MapaCableado fx:id="mapaRango" prefHeight="230" minHeight="180"/>
+</VBox>

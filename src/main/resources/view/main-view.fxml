@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<StackPane xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.ejemplo.pantallasled.controller.MainController"
+           styleClass="app" prefWidth="1340.0" prefHeight="860.0">
+
+    <BorderPane>
+        <top>
+            <HBox styleClass="cabecera">
+                <StackPane styleClass="logo">
+                    <FontIcon iconLiteral="fth-grid"/>
+                </StackPane>
+                <VBox>
+                    <Label text="LED Setup" styleClass="marca"/>
+                    <Label text="Asistente de pantallas LED para tarjetas Novastar" styleClass="texto-suave"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="100 % sin internet" styleClass="chip,chip-ok">
+                    <graphic><FontIcon iconLiteral="fth-wifi-off"/></graphic>
+                </Label>
+            </HBox>
+        </top>
+        <center>
+            <TabPane fx:id="pestanas" tabClosingPolicy="UNAVAILABLE" styleClass="pestanas-principales">
+                <Tab fx:id="tabDisenador" text="Asistente">
+                    <graphic><FontIcon iconLiteral="fth-monitor"/></graphic>
+                    <fx:include source="disenador-view.fxml"/>
+                </Tab>
+                <Tab text="Mis proyectos">
+                    <graphic><FontIcon iconLiteral="fth-folder"/></graphic>
+                    <fx:include source="proyectos-view.fxml"/>
+                </Tab>
+                <Tab text="Catálogo">
+                    <graphic><FontIcon iconLiteral="fth-database"/></graphic>
+                    <fx:include source="catalogo-view.fxml"/>
+                </Tab>
+                <Tab text="Ayuda">
+                    <graphic><FontIcon iconLiteral="fth-help-circle"/></graphic>
+                    <fx:include source="ayuda-view.fxml"/>
+                </Tab>
+            </TabPane>
+        </center>
+    </BorderPane>
+
+    <VBox fx:id="zonaNotificaciones" spacing="10.0" pickOnBounds="false" alignment="BOTTOM_RIGHT"
+          StackPane.alignment="BOTTOM_RIGHT" maxWidth="-Infinity" maxHeight="-Infinity"
+          styleClass="zona-notificaciones"/>
+</StackPane>

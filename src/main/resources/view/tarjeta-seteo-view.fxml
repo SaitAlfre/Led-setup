@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<!-- Paso 3: setear directo en la tarjeta, mostrando antes exactamente que se escribe -->
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ejemplo.pantallasled.controller.SeteoTarjetaController" styleClass="tarjeta" spacing="10">
+
+    <Label fx:id="lblEstadoSeteo" visible="false" managed="false"/>
+
+    <HBox fx:id="boxSimulacion" alignment="CENTER_LEFT" spacing="8" visible="false" managed="false">
+        <CheckBox fx:id="chkSimular" text="Simular la figura. Gabinete real:" wrapText="true"/>
+        <ComboBox fx:id="cbGabineteReal" minWidth="260"/>
+    </HBox>
+    <Label fx:id="lblResumenPlan" visible="false" managed="false"/>
+    <VBox fx:id="boxAvisos" spacing="6"/>
+
+    <CheckBox fx:id="chkNoProbado" wrapText="true" visible="false" managed="false"
+              text="Entiendo que esta configuración todavía no se probó en hardware real y quiero probarla (no se guarda hasta que yo lo pida)."/>
+
+    <HBox alignment="CENTER_LEFT" spacing="8">
+        <Button fx:id="btnSetear" text="Setear" minWidth="-Infinity" onAction="#setear" styleClass="accent,boton-grande">
+            <graphic><FontIcon iconLiteral="fth-play"/></graphic>
+        </Button>
+        <Button fx:id="btnGuardarTarjeta" text="Guardar" minWidth="-Infinity" onAction="#guardar" disable="true" styleClass="boton-grande">
+            <graphic><FontIcon iconLiteral="fth-save"/></graphic>
+            <tooltip><Tooltip text="Después de mirar la pantalla: deja el seteo grabado aunque se apague"/></tooltip>
+        </Button>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnRestaurar" text="Restaurar…" minWidth="-Infinity" onAction="#restaurar" styleClass="flat">
+            <graphic><FontIcon iconLiteral="fth-rotate-ccw"/></graphic>
+        </Button>
+        <Button minWidth="-Infinity" onAction="#abrirRespaldos" styleClass="flat">
+            <graphic><FontIcon iconLiteral="fth-folder"/></graphic>
+            <tooltip><Tooltip text="Respaldos"/></tooltip>
+        </Button>
+        <Button minWidth="-Infinity" onAction="#abrirRegistro" styleClass="flat">
+            <graphic><FontIcon iconLiteral="fth-file-text"/></graphic>
+            <tooltip><Tooltip text="Registro de todo lo que se envió y recibió de la tarjeta"/></tooltip>
+        </Button>
+        <ProgressIndicator fx:id="progresoSeteo" visible="false" managed="false" prefWidth="22" prefHeight="22"/>
+    </HBox>
+
+    <TitledPane text="Detalles" expanded="false" animated="false" styleClass="mas-datos">
+        <ScrollPane fitToWidth="true" maxHeight="320" styleClass="transparente">
+            <VBox spacing="8">
+                <VBox fx:id="boxNotas" spacing="6"/>
+                <Label text="Lo que se escribe:" styleClass="etiqueta"/>
+                <Label fx:id="lblPlan" wrapText="true" styleClass="plan-seteo" maxWidth="Infinity"/>
+                <TextArea fx:id="txtRegistro" editable="false" wrapText="true" prefRowCount="7" styleClass="registro"
+                          visible="false" managed="false"/>
+            </VBox>
+        </ScrollPane>
+    </TitledPane>
+</VBox>

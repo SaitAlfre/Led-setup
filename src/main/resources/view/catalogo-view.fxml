@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ejemplo.pantallasled.controller.CatalogoController"
+      styleClass="pagina" spacing="8">
+    <Label text="Catálogo" styleClass="titulo-pagina"/>
+    <Label text="Los datos vienen de fichas técnicas típicas. Si tu proveedor usa otros valores, cámbialos aquí y todos los cálculos se actualizan." styleClass="texto-suave" wrapText="true"/>
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <Tab text="Módulos LED">
+            <HBox styleClass="contenido-tab" spacing="12">
+                <TableView fx:id="tablaModulo" HBox.hgrow="ALWAYS"/>
+                <VBox styleClass="tarjeta,form-catalogo" spacing="10">
+                    <Label fx:id="lblFormModulo" styleClass="titulo-seccion"/>
+                    <GridPane hgap="10" vgap="8">
+                        <columnConstraints><ColumnConstraints minWidth="150"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+                    <Label text="Nombre" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="mNombre" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label text="Ambiente" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <ComboBox fx:id="mAmbiente" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label text="Pitch (mm)" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="mPitch" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <Label text="Ancho del módulo (mm)" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <TextField fx:id="mAncho" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    <Label text="Alto del módulo (mm)" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                    <TextField fx:id="mAlto" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                    <Label text="Píxeles en X" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                    <TextField fx:id="mPxX" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                    <Label text="Píxeles en Y" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                    <TextField fx:id="mPxY" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                    <Label text="Escaneo (ej. 1/16)" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+                    <TextField fx:id="mEscaneo" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+                    <Label text="Chip driver" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
+                    <TextField fx:id="mChip" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+                    <Label text="Consumo máximo (W)" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="9"/>
+                    <TextField fx:id="mMax" GridPane.columnIndex="1" GridPane.rowIndex="9"/>
+                    <Label text="Consumo promedio (W)" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="10"/>
+                    <TextField fx:id="mProm" GridPane.columnIndex="1" GridPane.rowIndex="10"/>
+                    <Label text="Peso (kg)" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="11"/>
+                    <TextField fx:id="mPeso" GridPane.columnIndex="1" GridPane.rowIndex="11"/>
+                    <Label text="Brillo (nits)" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="12"/>
+                    <TextField fx:id="mBrillo" GridPane.columnIndex="1" GridPane.rowIndex="12"/>
+                    <Label text="Archivo NovaLCT (.rcfgx)" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="13"/>
+                    <HBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="13">
+                        <TextField fx:id="mArchivo" editable="false" promptText="Opcional" HBox.hgrow="ALWAYS"/>
+                        <Button text="Elegir" onAction="#elegirArchivoModulo" minWidth="-Infinity"/>
+                        <Button text="Quitar" onAction="#quitarArchivoModulo" minWidth="-Infinity"/>
+                    </HBox>
+                    </GridPane>
+                    <HBox spacing="8">
+                        <Button text="Guardar" onAction="#guardarModulo" styleClass="accent"><graphic><FontIcon iconLiteral="fth-save"/></graphic></Button>
+                        <Button text="Nuevo" onAction="#nuevoModulo"><graphic><FontIcon iconLiteral="fth-plus"/></graphic></Button>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="btnEliminarModulo" text="Eliminar" onAction="#eliminarModulo" styleClass="danger"><graphic><FontIcon iconLiteral="fth-trash-2"/></graphic></Button>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </Tab>
+        <Tab text="Tarjetas emisoras">
+            <HBox styleClass="contenido-tab" spacing="12">
+                <TableView fx:id="tablaEmisora" HBox.hgrow="ALWAYS"/>
+                <VBox styleClass="tarjeta,form-catalogo" spacing="10">
+                    <Label fx:id="lblFormEmisora" styleClass="titulo-seccion"/>
+                    <GridPane hgap="10" vgap="8">
+                        <columnConstraints><ColumnConstraints minWidth="150"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+                    <Label text="Nombre" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="eNombre" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label text="Puertos de red" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="ePuertos" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label text="Capacidad (píxeles)" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="eCapacidad" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <Label text="Ancho máximo (px)" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <TextField fx:id="eAncho" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    <Label text="Alto máximo (px)" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                    <TextField fx:id="eAlto" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                    <Label text="Entradas de video" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                    <TextField fx:id="eEntradas" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                    </GridPane>
+                    <HBox spacing="8">
+                        <Button text="Guardar" onAction="#guardarEmisora" styleClass="accent"><graphic><FontIcon iconLiteral="fth-save"/></graphic></Button>
+                        <Button text="Nuevo" onAction="#nuevoEmisora"><graphic><FontIcon iconLiteral="fth-plus"/></graphic></Button>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="btnEliminarEmisora" text="Eliminar" onAction="#eliminarEmisora" styleClass="danger"><graphic><FontIcon iconLiteral="fth-trash-2"/></graphic></Button>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </Tab>
+        <Tab text="Tarjetas receptoras">
+            <HBox styleClass="contenido-tab" spacing="12">
+                <TableView fx:id="tablaReceptora" HBox.hgrow="ALWAYS"/>
+                <VBox styleClass="tarjeta,form-catalogo" spacing="10">
+                    <Label fx:id="lblFormReceptora" styleClass="titulo-seccion"/>
+                    <GridPane hgap="10" vgap="8">
+                        <columnConstraints><ColumnConstraints minWidth="150"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+                    <Label text="Nombre" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="rNombre" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label text="Ancho máximo (px)" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="rAncho" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label text="Alto máximo (px)" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="rAlto" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    </GridPane>
+                    <HBox spacing="8">
+                        <Button text="Guardar" onAction="#guardarReceptora" styleClass="accent"><graphic><FontIcon iconLiteral="fth-save"/></graphic></Button>
+                        <Button text="Nuevo" onAction="#nuevoReceptora"><graphic><FontIcon iconLiteral="fth-plus"/></graphic></Button>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="btnEliminarReceptora" text="Eliminar" onAction="#eliminarReceptora" styleClass="danger"><graphic><FontIcon iconLiteral="fth-trash-2"/></graphic></Button>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </Tab>
+    </TabPane>
+</VBox>

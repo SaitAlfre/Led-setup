@@ -1,0 +1,351 @@
+/* =====================================================================
+   Estilos de LED Setup (sobre AtlantaFX Primer Dark).
+   Paleta de taller: fondo casi negro, azul de acento y un color por puerto.
+   ===================================================================== */
+
+.app {
+    -fondo: #0f1419;
+    -panel: #171d24;
+    -panel2: #1f2730;
+    -linea: #2b3540;
+    -texto: #e6edf3;
+    -suave: #8b98a5;
+    -acento: #2f9bff;
+    -ok: #3fb950;
+    -aviso: #f0b429;
+    -error: #f85149;
+    -fx-background-color: -fondo;
+    -fx-font-size: 13.5px;
+}
+
+.app .label { -fx-text-fill: -texto; }
+.texto-suave, .app .texto-suave { -fx-text-fill: -suave; }
+
+/* ------------------------------------------------------------ cabecera */
+
+.cabecera {
+    -fx-alignment: center-left;
+    -fx-spacing: 12;
+    -fx-padding: 12 18 12 18;
+    -fx-background-color: -panel;
+    -fx-border-color: transparent transparent -linea transparent;
+}
+.logo {
+    -fx-background-color: linear-gradient(to bottom right, #2f9bff, #3fb950);
+    -fx-background-radius: 9;
+    -fx-min-width: 38; -fx-min-height: 38; -fx-max-width: 38; -fx-max-height: 38;
+}
+.logo .ikonli-font-icon { -fx-icon-color: white; -fx-icon-size: 20; }
+.marca { -fx-font-size: 18px; -fx-font-weight: bold; }
+.chip {
+    -fx-padding: 5 11 5 9;
+    -fx-background-radius: 20;
+    -fx-background-color: -panel2;
+    -fx-graphic-text-gap: 7;
+}
+.chip-ok { -fx-text-fill: #7ee28f; -fx-background-color: rgba(63,185,80,0.14); }
+.chip-ok .ikonli-font-icon { -fx-icon-color: #7ee28f; }
+
+/* ------------------------------------------------------------ pestanas */
+
+.pestanas-principales > .tab-header-area { -fx-padding: 6 12 0 12; }
+.pestanas-principales > .tab-header-area > .tab-header-background { -fx-background-color: -fondo; }
+.tab-pane .tab .ikonli-font-icon { -fx-icon-color: -suave; }
+.tab-pane .tab:selected .ikonli-font-icon { -fx-icon-color: -acento; }
+
+/* ------------------------------------------------------------ formulario lateral */
+
+.panel-lateral-scroll, .panel-lateral-scroll > .viewport, .transparente, .transparente > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.panel-lateral-scroll {
+    -fx-pref-width: 320;
+    -fx-background-color: -panel;
+    -fx-border-color: transparent -linea transparent transparent;
+}
+.panel-lateral {
+    -fx-padding: 16 18 18 18;
+    -fx-spacing: 5;
+    -fx-background-color: -panel;
+}
+.fila-titulo { -fx-alignment: center-left; -fx-spacing: 8; }
+.titulo-seccion { -fx-font-size: 14px; -fx-font-weight: bold; }
+.titulo-seccion.separado { -fx-padding: 14 0 2 0; }
+.etiqueta { -fx-text-fill: -suave; -fx-font-size: 12px; -fx-padding: 6 0 0 0; }
+.mini { -fx-text-fill: -suave; -fx-font-size: 11px; }
+.ficha {
+    -fx-background-color: -panel2;
+    -fx-background-radius: 6;
+    -fx-padding: 7 9 7 9;
+    -fx-font-size: 12px;
+    -fx-text-fill: -suave;
+}
+.estado-guardado { -fx-font-size: 11.5px; -fx-padding: 2 8 2 8; -fx-background-radius: 10; }
+.estado-guardado.guardado { -fx-text-fill: #7ee28f; -fx-background-color: rgba(63,185,80,0.14); }
+.estado-guardado.sin-guardar { -fx-text-fill: #f6cf6a; -fx-background-color: rgba(240,180,41,0.14); }
+.botones { -fx-padding: 16 0 4 0; }
+
+/* ------------------------------------------------------------ resultados */
+
+.zona-resultados { -fx-padding: 14 16 14 16; -fx-spacing: 12; }
+.kpi {
+    -fx-background-color: -panel;
+    -fx-background-radius: 8;
+    -fx-border-color: -linea;
+    -fx-border-radius: 8;
+    -fx-padding: 10 12 10 12;
+}
+.kpi-error { -fx-border-color: -error; -fx-background-color: rgba(248,81,73,0.10); }
+.kpi-valor { -fx-font-size: 18px; -fx-font-weight: bold; }
+.kpi-etiqueta { -fx-text-fill: -suave; -fx-font-size: 11.5px; -fx-graphic-text-gap: 6; }
+.kpi-etiqueta .ikonli-font-icon { -fx-icon-color: -acento; -fx-icon-size: 13; }
+
+.tabs-resultado > .tab-header-area { -fx-padding: 0; }
+.contenido-tab { -fx-padding: 12 0 0 0; }
+
+.tarjeta {
+    -fx-background-color: -panel;
+    -fx-background-radius: 8;
+    -fx-border-color: -linea;
+    -fx-border-radius: 8;
+    -fx-padding: 12 14 12 14;
+    -fx-spacing: 8;
+}
+.columna-revision { -fx-pref-width: 320; -fx-min-width: 280; -fx-max-width: 340; }
+.mapa-cableado { -fx-background-color: #0a0d11; -fx-background-radius: 6; }
+.leyenda .label { -fx-font-size: 12px; -fx-graphic-text-gap: 6; }
+
+.alerta {
+    -fx-padding: 8 10 8 10;
+    -fx-background-radius: 6;
+    -fx-font-size: 12.5px;
+    -fx-graphic-text-gap: 8;
+    -fx-content-display: left;
+    -fx-alignment: top-left;
+}
+.alerta-ok { -fx-background-color: rgba(63,185,80,0.13); -fx-text-fill: #7ee28f; }
+.alerta-ok .ikonli-font-icon { -fx-icon-color: #7ee28f; }
+.alerta-aviso { -fx-background-color: rgba(240,180,41,0.13); -fx-text-fill: #f6cf6a; }
+.alerta-aviso .ikonli-font-icon { -fx-icon-color: #f6cf6a; }
+.alerta-error { -fx-background-color: rgba(248,81,73,0.15); -fx-text-fill: #ff8a83; }
+.alerta-error .ikonli-font-icon { -fx-icon-color: #ff8a83; }
+.app .alerta-ok { -fx-text-fill: #7ee28f; }
+.app .alerta-aviso { -fx-text-fill: #f6cf6a; }
+.app .alerta-error { -fx-text-fill: #ff8a83; }
+
+/* pasos NovaLCT */
+.paso-numero {
+    -fx-min-width: 30; -fx-min-height: 30; -fx-max-width: 30; -fx-max-height: 30;
+    -fx-alignment: center;
+    -fx-background-color: -acento;
+    -fx-background-radius: 15;
+    -fx-font-weight: bold;
+}
+.app .paso-numero { -fx-text-fill: white; }
+.paso-titulo { -fx-font-size: 14px; -fx-font-weight: bold; }
+.chip-valor {
+    -fx-background-color: #0d2238;
+    -fx-text-fill: #9cd1ff;
+    -fx-border-color: #1f4d7a;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 4 9 4 9;
+    -fx-font-family: "Consolas", "Menlo", monospace;
+    -fx-font-size: 12.5px;
+    -fx-cursor: hand;
+}
+.chip-valor:hover { -fx-background-color: #123257; }
+.chip-valor .ikonli-font-icon { -fx-icon-color: #9cd1ff; -fx-icon-size: 12; }
+
+.icono-material { -fx-icon-color: -acento; -fx-icon-size: 24; }
+
+/* ------------------------------------------------------------ otras paginas */
+
+.pagina { -fx-padding: 16 18 16 18; }
+.titulo-pagina { -fx-font-size: 17px; -fx-font-weight: bold; }
+.form-catalogo { -fx-pref-width: 380; -fx-min-width: 340; }
+
+.table-view { -fx-background-color: -panel; }
+
+.zona-notificaciones { -fx-padding: 0 20 20 0; }
+
+/* botones de color de la prueba de fallas */
+.color-rojo { -fx-background-color: #d93a3a; -fx-text-fill: white; }
+.color-verde { -fx-background-color: #2f9e48; -fx-text-fill: white; }
+.color-azul { -fx-background-color: #2d5fd9; -fx-text-fill: white; }
+.color-blanco { -fx-background-color: #e6edf3; -fx-text-fill: #0f1419; }
+
+/* ---------- asistente de pasos ---------- */
+.pasos > .tab-header-area .tab { -fx-padding: 6 14 6 10; }
+.pasos > .tab-header-area .tab .tab-label { -fx-font-size: 13.5px; }
+.pasos > .tab-header-area .tab:selected .tab-label { -fx-font-weight: bold; }
+.barra-pasos { -fx-padding: 8 4 0 4; }
+.icono-grande { -fx-icon-size: 34; -fx-icon-color: -acento; }
+.resumen { -fx-font-size: 13.5px; -fx-line-spacing: 3; }
+.mas-datos > .title { -fx-background-color: transparent; -fx-padding: 6 0 6 0; }
+.mas-datos > .title > .text { -fx-fill: -suave; }
+.mas-datos > .content { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 4 0 4 0; }
+
+/* tarjeta Novastar: plan de seteo y registro */
+.plan-seteo {
+    -fx-background-color: #0b1017;
+    -fx-background-radius: 6;
+    -fx-padding: 10 12 10 12;
+    -fx-font-family: "Consolas", "Menlo", monospace;
+    -fx-font-size: 12.5px;
+}
+.app .plan-seteo { -fx-text-fill: #c9d6e3; }
+.registro {
+    -fx-font-family: "Consolas", "Menlo", monospace;
+    -fx-font-size: 12px;
+}
+
+/* ---------- Pantalla simple (menú lateral) ---------- */
+.menu-lateral {
+    -fx-background-color: -panel;
+    -fx-border-color: transparent -linea transparent transparent;
+    -fx-padding: 18 12 14 12;
+    -fx-spacing: 8;
+    -fx-pref-width: 230;
+    -fx-min-width: 230;
+}
+.boton-menu {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-alignment: center-left;
+    -fx-padding: 12 14 12 14;
+    -fx-font-size: 14px;
+    -fx-graphic-text-gap: 12;
+    -fx-max-width: Infinity;
+    -fx-cursor: hand;
+}
+.boton-menu:hover { -fx-background-color: rgba(255,255,255,0.05); }
+.boton-menu:selected { -fx-background-color: rgba(56,139,253,0.18); -fx-font-weight: bold; }
+.boton-menu .ikonli-font-icon { -fx-icon-size: 18; -fx-icon-color: -suave; }
+.boton-menu:selected .ikonli-font-icon { -fx-icon-color: -acento; }
+.menu-estado { -fx-font-size: 12px; -fx-padding: 8 4 0 4; }
+.boton-completo { -fx-max-width: Infinity; -fx-font-size: 12px; }
+.contenido-simple { -fx-padding: 18 22 18 22; -fx-spacing: 14; }
+.titulo-simple { -fx-font-size: 20px; -fx-font-weight: bold; }
+.subtitulo-simple { -fx-text-fill: -suave; -fx-font-size: 13px; }
+
+/* Menos texto: botones grandes y estado en una línea */
+.menu-estado.menu-ok { -fx-text-fill: #3fb950; }
+.boton-grande { -fx-font-size: 15px; -fx-padding: 10 22 10 22; }
+.opcion-grande {
+    -fx-font-size: 17px;
+    -fx-content-display: top;
+    -fx-graphic-text-gap: 10;
+    -fx-padding: 28 10 28 10;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: -linea;
+    -fx-background-color: -panel;
+}
+.opcion-grande:hover { -fx-border-color: -acento; }
+.opcion-grande .ikonli-font-icon { -fx-icon-color: -acento; -fx-icon-size: 36; }
+.resumen-tarjeta { -fx-font-size: 15px; -fx-text-fill: #3fb950; -fx-padding: 4 0 0 0; }
+.paso-camara { -fx-font-size: 14px; -fx-padding: 9 16 9 16; }
+
+/* =====================================================================
+   Diseño nuevo (prototipo aprobado v21, 22/11/2026): Conectar y Setear a mano
+   ===================================================================== */
+.mono { -fx-font-family: "Consolas", "Menlo", monospace; }
+.menu-estado.menu-aviso { -fx-text-fill: -aviso; }
+
+/* ---------- Conectar ---------- */
+.fallo {
+    -fx-background-color: rgba(248,81,73,0.10);
+    -fx-border-color: rgba(248,81,73,0.45);
+    -fx-border-radius: 10; -fx-background-radius: 10;
+    -fx-padding: 12 14 12 14; -fx-spacing: 6;
+}
+.app .fallo-titulo { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #ff8a83; -fx-graphic-text-gap: 8; }
+.fallo-titulo .ikonli-font-icon { -fx-icon-color: #ff8a83; -fx-icon-size: 18; }
+.encontrada { -fx-border-color: rgba(63,185,80,0.45); }
+.icono-procesador {
+    -fx-background-color: rgba(63,185,80,0.14); -fx-background-radius: 12;
+    -fx-min-width: 64; -fx-min-height: 64; -fx-max-width: 64; -fx-max-height: 64;
+}
+.icono-procesador .ikonli-font-icon { -fx-icon-size: 34; -fx-icon-color: #3fb950; }
+.encontrada-titulo { -fx-font-size: 18px; -fx-font-weight: bold; }
+.dato { -fx-background-color: -panel2; -fx-background-radius: 8; -fx-padding: 6 12 6 12; }
+.app .dato-titulo { -fx-text-fill: -suave; -fx-font-size: 11.5px; }
+.dato-valor { -fx-font-size: 14px; -fx-font-weight: bold; }
+.app .dato.bueno .dato-valor { -fx-text-fill: #7ee28f; }
+.app .dato.malo .dato-valor { -fx-text-fill: #ff8a83; }
+.equipos > .title { -fx-background-color: -panel; -fx-background-radius: 8; -fx-padding: 8 12 8 12; }
+.equipos > .content { -fx-background-color: -panel; -fx-border-color: transparent; -fx-padding: 8 14 10 14; }
+
+/* ---------- Setear a mano: una sola pantalla ---------- */
+.contenido-mano { -fx-padding: 14 18 14 18; }
+.mano { -fx-spacing: 8; }
+.mano-titulo { -fx-alignment: center-left; -fx-spacing: 12; }
+.mano-titulo .separator { -fx-padding: 0 2 0 2; }
+.segmento { -fx-spacing: 0; -fx-alignment: center-left; }
+.boton-icono { -fx-padding: 6 8 6 8; }
+.boton-icono .ikonli-font-icon { -fx-icon-size: 17; -fx-icon-color: -texto; }
+.boton-icono:disabled .ikonli-font-icon { -fx-icon-color: -suave; }
+.mano-barra {
+    -fx-alignment: center-left; -fx-spacing: 6;
+    -fx-background-color: -panel; -fx-border-color: -linea;
+    -fx-border-radius: 10; -fx-background-radius: 10;
+    -fx-padding: 6 12 6 12;
+}
+.app .mano-etiqueta { -fx-text-fill: -suave; -fx-font-size: 12.5px; }
+.mano-numero { -fx-pref-width: 58; -fx-max-width: 58; -fx-padding: 4 7 4 7; -fx-alignment: center; }
+.boton-puerto { -fx-padding: 4 10 4 10; -fx-font-size: 12.5px; }
+.barra-puerto { -fx-background-color: -linea; -fx-background-radius: 3; }
+.barra-puerto-lleno { -fx-background-color: -acento; -fx-background-radius: 3; }
+.barra-puerto-lleno.mal { -fx-background-color: -error; }
+.patrones { -fx-spacing: 2; -fx-alignment: center-left; }
+.boton-patron { -fx-padding: 3 4 3 4; -fx-background-radius: 6; }
+.boton-patron.patron-activo { -fx-background-color: rgba(47,155,255,0.18); }
+.boton-chico { -fx-padding: 4 12 4 10; -fx-font-size: 12.5px; }
+.mano-escenario {
+    -fx-background-color: -panel; -fx-border-color: -linea;
+    -fx-border-radius: 12; -fx-background-radius: 12;
+    -fx-padding: 8 10 8 10; -fx-spacing: 6;
+}
+.mano-cabeza { -fx-alignment: center-left; }
+.lienzo-mano { -fx-cursor: hand; }
+.mano-linea {
+    -fx-alignment: center-left; -fx-spacing: 8;
+    -fx-background-color: -panel2; -fx-background-radius: 8;
+    -fx-padding: 6 10 6 10;
+}
+.mano-linea.ok { -fx-background-color: rgba(63,185,80,0.14); }
+.mano-linea.aviso { -fx-background-color: rgba(240,180,41,0.16); }
+.mano-linea.error { -fx-background-color: rgba(248,81,73,0.16); }
+.app .mano-linea.error .label { -fx-text-fill: #ff8a83; }
+.chip-mano {
+    -fx-font-size: 12px; -fx-padding: 2 9 2 9;
+    -fx-background-color: -panel2; -fx-background-radius: 99;
+    -fx-border-color: -linea; -fx-border-radius: 99;
+}
+.app .chip-mano.aviso { -fx-text-fill: -aviso; -fx-border-color: rgba(240,180,41,0.5); }
+.mano-pie {
+    -fx-alignment: center-left; -fx-spacing: 10;
+    -fx-background-color: -panel; -fx-border-color: -linea;
+    -fx-border-radius: 10; -fx-background-radius: 10;
+    -fx-padding: 7 12 7 12;
+}
+.boton-paso { -fx-padding: 7 14 7 14; -fx-font-size: 13.5px; }
+.app .boton-paso.hecho { -fx-text-fill: #7ee28f; -fx-border-color: rgba(63,185,80,0.45); }
+.app .flecha-paso { -fx-text-fill: -suave; -fx-font-size: 18px; }
+.chip-resultado { -fx-font-size: 12.5px; -fx-padding: 4 12 4 12; -fx-background-radius: 99; -fx-border-radius: 99; }
+.app .chip-resultado.ok { -fx-text-fill: #7ee28f; -fx-background-color: rgba(63,185,80,0.14); -fx-border-color: rgba(63,185,80,0.45); }
+.app .chip-resultado.aviso { -fx-text-fill: #f6cf6a; -fx-background-color: rgba(240,180,41,0.14); -fx-border-color: rgba(240,180,41,0.5); }
+.app .chip-resultado.error { -fx-text-fill: #ff8a83; -fx-background-color: rgba(248,81,73,0.14); -fx-border-color: rgba(248,81,73,0.45); }
+.mano-detalles {
+    -fx-background-color: #0d1218; -fx-border-color: -linea;
+    -fx-border-radius: 10; -fx-background-radius: 10;
+    -fx-padding: 10 12 10 12; -fx-spacing: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 18, 0, 0, 4);
+}
+.app .linea-comprobacion.si { -fx-text-fill: #7ee28f; }
+.app .linea-comprobacion.no { -fx-text-fill: #ff8a83; }
+.linea-comprobacion.si .ikonli-font-icon { -fx-icon-color: #7ee28f; }
+.linea-comprobacion.no .ikonli-font-icon { -fx-icon-color: #ff8a83; }

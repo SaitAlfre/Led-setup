@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fitToWidth="true" styleClass="transparente">
+    <VBox styleClass="pagina" spacing="14" maxWidth="900">
+        <Label text="Cómo se usa" styleClass="titulo-pagina"/>
+        <VBox styleClass="tarjeta" spacing="6">
+            <Label wrapText="true" text="La ventana principal tiene solo tres cosas: Conectar, Setear con foto y Setear a mano (escribes el rango). Esta ventana (Modo completo) guarda el asistente de 4 pasos, los proyectos, el catálogo y esta ayuda. En el asistente, a la izquierda pones los datos de tu pantalla y sigues los pasos con Siguiente."/>
+            <Label wrapText="true" text="1. Conectar (en la ventana principal): conecta la emisora por USB, cierra NovaLCT y pulsa Buscar tarjeta. No cambia la pantalla: envía la orden de descubrimiento de emisoras (0x01000000 = 00), lee la configuración y compara las receptoras de cada puerto con tu proyecto."/>
+            <Label wrapText="true" text="2. Forma: mira el mapa de cableado (un color por puerto, círculo blanco = donde entra el cable). Si la pantalla tiene lingotes, escalones o forma de V/W, pulsa Dibujar forma: arrastra para crear cada pieza, clic derecho para cambiar la esquina por donde entra el cable y ordena la lista como pasa el cable (PC → lingote derecho → pantalla general → lingote izquierdo)."/>
+            <Label wrapText="true" text="3. Setear: pulsa Setear este proyecto…; en «Setear a mano» de la ventana principal revisa lo que se escribirá y pulsa Setear ahora (guarda un respaldo, escribe y relee). Mira la pantalla y, si está bien, pulsa Guardar en la tarjeta. También puedes hacerlo a mano con NovaLCT."/>
+            <Label wrapText="true" text="4. Verificar: la app muestra un patrón en la pantalla LED; marcas qué gabinete se ve mal y te dice si es el cable de red, la energía o la configuración."/>
+        </VBox>
+
+        <Label text="Qué hace la app y qué no" styleClass="titulo-pagina"/>
+        <VBox styleClass="tarjeta" spacing="6">
+            <Label wrapText="true" styleClass="alerta,alerta-ok" text="Funciona 100 % sin internet: los cálculos, el catálogo y los proyectos se guardan en el archivo led-setup.db de tu PC."/>
+            <Label wrapText="true" styleClass="alerta,alerta-ok" text="Calcula todo lo que hay que escribir en NovaLCT y dibuja el cableado, así no se configura a prueba y error."/>
+            <Label wrapText="true" styleClass="alerta,alerta-ok" text="Prueba de fallas: muestra un patrón en la pantalla LED, marcas qué gabinete se ve mal y te dice si es la red, la energía o la configuración."/>
+            <Label wrapText="true" styleClass="alerta,alerta-ok" text="Encuentra y abre NovaLCT, guarda el archivo .rcfgx de cada módulo y puede escribir los valores en NovaLCT con el teclado (experimental)."/>
+            <Label wrapText="true" styleClass="alerta,alerta-ok" text="Exporta el mapa en PNG a la resolución exacta de la pantalla y los slices de Resolume Arena (X, Y, ancho y alto de cada pieza, con el mismo nombre)."/>
+            <Label wrapText="true" styleClass="alerta,alerta-aviso" text="La app no puede ver la forma de la pantalla: NovaLCT solo dice cuántas receptoras hay en cada puerto (Read the Number). Por eso tú dibujas las piezas una vez y la app comprueba el resto."/>
+            <Label wrapText="true" styleClass="alerta,alerta-aviso" text="El seteo directo está probado en hardware solo con 1 receptora en el puerto 1. Varias receptoras, zigzag, varios puertos y figuras todavía no están probados: la app pide confirmación extra. NovaLCT puede seguir mostrando su dibujo anterior."/>
+            <Label wrapText="true" styleClass="alerta,alerta-aviso" text="Los datos del catálogo son valores típicos. Si tu proveedor te da otra ficha técnica, cámbialos en Catálogo."/>
+        </VBox>
+
+        <Label text="Palabras clave" styleClass="titulo-pagina"/>
+        <VBox styleClass="tarjeta" spacing="6">
+            <Label wrapText="true" text="Pitch (P3, P4...): distancia en milimetros entre dos LED. Más pequeño = más resolución y se puede ver más de cerca."/>
+            <Label wrapText="true" text="Gabinete: marco que junta varios módulos y lleva una tarjeta receptora y sus fuentes."/>
+            <Label wrapText="true" text="Tarjeta emisora: recibe el video de la PC y lo reparte por sus puertos de red. Cada puerto carga unos 650 000 píxeles."/>
+            <Label wrapText="true" text="Tarjeta receptora: va en cada gabinete y maneja sus módulos. Tiene un tamaño máximo en píxeles."/>
+            <Label wrapText="true" text="Escaneo (1/16, 1/32...): cuantas filas de LED se encienden por turnos. Debe coincidir con el módulo o la imagen sale mal."/>
+            <Label wrapText="true" text="Pieza / lingote: parte de una pantalla armada (columna vertical a los lados, brazo de una V, escalón). En Resolume cada pieza es un slice."/>
+            <Label wrapText="true" text="Zigzag: el cable sube por una columna, baja por la siguiente y así sucesivamente, para usar cables cortos."/>
+        </VBox>
+    </VBox>
+</ScrollPane>
