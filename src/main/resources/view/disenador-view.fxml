@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import com.ejemplo.pantallasled.ui.MapaCableado?>
-<?import com.ejemplo.pantallasled.ui.EditorPiezas?>
+<?import com.ejemplo.pantallasled.ui.SaDuJoErMapaCableado?>
+<?import com.ejemplo.pantallasled.ui.SaDuJoErEditorPiezas?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <BorderPane xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.ejemplo.pantallasled.controller.DisenadorController">
+            fx:controller="com.ejemplo.pantallasled.controller.SaDuJoErDisenadorController">
 
     <!-- ============ Datos de la pantalla (izquierda) ============ -->
     <left>
@@ -68,21 +68,21 @@
                 </TitledPane>
 
                 <HBox spacing="8" styleClass="botones">
-                    <Button fx:id="btnGuardar" text="Guardar" onAction="#guardar" styleClass="accent" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Button fx:id="btnGuardar" text="Guardar" onAction="#saDuJoErGuardar" styleClass="accent" HBox.hgrow="ALWAYS" maxWidth="Infinity">
                         <graphic><FontIcon iconLiteral="fth-save"/></graphic>
                     </Button>
-                    <Button text="Nuevo" onAction="#nuevo" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Button text="Nuevo" onAction="#saDuJoErNuevo" HBox.hgrow="ALWAYS" maxWidth="Infinity">
                         <graphic><FontIcon iconLiteral="fth-file-plus"/></graphic>
                     </Button>
                 </HBox>
                 <MenuButton text="Exportar" maxWidth="Infinity">
                     <graphic><FontIcon iconLiteral="fth-download"/></graphic>
                     <items>
-                        <MenuItem text="Informe completo (HTML para imprimir o PDF)" onAction="#exportarInforme"/>
-                        <MenuItem text="Imagen del mapa de cableado (PNG)" onAction="#exportarImagen"/>
-                        <MenuItem text="Tabla de receptoras (CSV para Excel)" onAction="#exportarCsv"/>
-                        <MenuItem text="Mapa para Resolume (PNG a resolución exacta)" onAction="#exportarResolume"/>
-                        <MenuItem text="Slices para Resolume (X, Y, ancho y alto de cada pieza)" onAction="#exportarSlices"/>
+                        <MenuItem text="Informe completo (HTML para imprimir o PDF)" onAction="#saDuJoErExportarInforme"/>
+                        <MenuItem text="Imagen del mapa de cableado (PNG)" onAction="#saDuJoErExportarImagen"/>
+                        <MenuItem text="Tabla de receptoras (CSV para Excel)" onAction="#saDuJoErExportarCsv"/>
+                        <MenuItem text="Mapa para Resolume (PNG a resolución exacta)" onAction="#saDuJoErExportarResolume"/>
+                        <MenuItem text="Slices para Resolume (X, Y, ancho y alto de cada pieza)" onAction="#saDuJoErExportarSlices"/>
                     </items>
                 </MenuButton>
             </VBox>
@@ -103,7 +103,7 @@
                             <VBox styleClass="tarjeta" spacing="6">
                                 <Label text="La conexión está en la ventana principal" styleClass="paso-titulo"/>
                                 <Label wrapText="true" styleClass="texto-suave" text="Buscar tarjeta se hace en «1 Conectar» de la ventana principal; lo que encuentre se usa también aquí."/>
-                                <Button text="Ir a Conectar" onAction="#irAConectar">
+                                <Button text="Ir a Conectar" onAction="#saDuJoErIrAConectar">
                                     <graphic><FontIcon iconLiteral="fth-link"/></graphic>
                                 </Button>
                             </VBox>
@@ -140,7 +140,7 @@
                         <StackPane VBox.vgrow="ALWAYS">
                             <HBox fx:id="vistaMapa" spacing="12">
                                 <VBox styleClass="tarjeta" HBox.hgrow="ALWAYS">
-                                    <MapaCableado fx:id="mapa" VBox.vgrow="ALWAYS"/>
+                                    <SaDuJoErMapaCableado fx:id="mapa" VBox.vgrow="ALWAYS"/>
                                     <FlowPane fx:id="leyenda" hgap="12" vgap="4" styleClass="leyenda"/>
                                     <Label fx:id="lblInfoGabinete" styleClass="texto-suave" wrapText="true"/>
                                 </VBox>
@@ -151,7 +151,7 @@
                                     </ScrollPane>
                                 </VBox>
                             </HBox>
-                            <EditorPiezas fx:id="editorPiezas" visible="false"/>
+                            <SaDuJoErEditorPiezas fx:id="editorPiezas" visible="false"/>
                         </StackPane>
                     </VBox>
                 </Tab>
@@ -165,10 +165,10 @@
                                 <Label text="Setear este proyecto en la tarjeta" styleClass="paso-titulo"/>
                                 <Label wrapText="true" styleClass="texto-suave" text="Lleva la forma de este proyecto a «3 Setear a mano» de la ventana principal. Allí ves exactamente qué se escribe y confirmas antes de escribir (RAM primero, guardar después). Para setear con foto usa «2 Setear con foto»."/>
                                 <HBox spacing="8">
-                                    <Button fx:id="btnSetearProyecto" text="Setear este proyecto…" styleClass="accent" onAction="#setearEsteProyecto">
+                                    <Button fx:id="btnSetearProyecto" text="Setear este proyecto…" styleClass="accent" onAction="#saDuJoErSetearEsteProyecto">
                                         <graphic><FontIcon iconLiteral="fth-upload"/></graphic>
                                     </Button>
-                                    <Button text="Setear con foto" onAction="#irAFoto">
+                                    <Button text="Setear con foto" onAction="#saDuJoErIrAFoto">
                                         <graphic><FontIcon iconLiteral="fth-camera"/></graphic>
                                     </Button>
                                 </HBox>
@@ -203,11 +203,11 @@
             </TabPane>
 
             <HBox styleClass="barra-pasos" alignment="CENTER_LEFT" spacing="10">
-                <Button fx:id="btnAnterior" text="Anterior" onAction="#pasoAnterior">
+                <Button fx:id="btnAnterior" text="Anterior" onAction="#saDuJoErPasoAnterior">
                     <graphic><FontIcon iconLiteral="fth-arrow-left"/></graphic>
                 </Button>
                 <Label fx:id="lblPaso" styleClass="texto-suave" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                <Button fx:id="btnSiguiente" text="Siguiente" onAction="#pasoSiguiente" styleClass="accent" contentDisplay="RIGHT">
+                <Button fx:id="btnSiguiente" text="Siguiente" onAction="#saDuJoErPasoSiguiente" styleClass="accent" contentDisplay="RIGHT">
                     <graphic><FontIcon iconLiteral="fth-arrow-right"/></graphic>
                 </Button>
             </HBox>

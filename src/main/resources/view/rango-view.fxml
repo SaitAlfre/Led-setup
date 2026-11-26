@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import com.ejemplo.pantallasled.ui.MapaCableado?>
+<?import com.ejemplo.pantallasled.ui.SaDuJoErMapaCableado?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <!-- «Setear a mano»: el rango de la pantalla. Lo escrito pasa al seteo directo de siempre (debajo). -->
 <VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.ejemplo.pantallasled.controller.RangoController" styleClass="tarjeta" spacing="12">
+      fx:controller="com.ejemplo.pantallasled.controller.SaDuJoErRangoController" styleClass="tarjeta" spacing="12">
 
     <HBox fx:id="boxOrigen" alignment="CENTER_LEFT" spacing="10" visible="false" managed="false" styleClass="alerta,alerta-aviso">
         <FontIcon iconLiteral="fth-info"/>
         <Label fx:id="lblOrigen" wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-        <Button text="Volver a mi rango" onAction="#usarRango" minWidth="-Infinity"/>
+        <Button text="Volver a mi rango" onAction="#saDuJoErUsarRango" minWidth="-Infinity"/>
     </HBox>
 
     <GridPane hgap="14" vgap="4">
@@ -36,12 +36,12 @@
     </GridPane>
 
     <HBox alignment="CENTER_LEFT" spacing="10">
-        <Button fx:id="btnTomarDeTarjeta" text="Leer de la tarjeta" onAction="#tomarDeTarjeta" minWidth="-Infinity" styleClass="flat">
+        <Button fx:id="btnTomarDeTarjeta" text="Leer de la tarjeta" onAction="#saDuJoErTomarDeTarjeta" minWidth="-Infinity" styleClass="flat">
             <graphic><FontIcon iconLiteral="fth-download"/></graphic>
             <tooltip><Tooltip text="Copia el tamaño de la receptora que leyó «Buscar tarjeta» y pone tantos gabinetes como receptoras"/></tooltip>
         </Button>
         <Label fx:id="lblRango" styleClass="texto-suave" wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
     </HBox>
 
-    <MapaCableado fx:id="mapaRango" prefHeight="230" minHeight="180"/>
+    <SaDuJoErMapaCableado fx:id="mapaRango" prefHeight="230" minHeight="180"/>
 </VBox>

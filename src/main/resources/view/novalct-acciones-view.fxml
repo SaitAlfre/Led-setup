@@ -5,7 +5,7 @@
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.ejemplo.pantallasled.controller.NovaLctController" spacing="10">
+      fx:controller="com.ejemplo.pantallasled.controller.SaDuJoErNovaLctController" spacing="10">
 
     <HBox styleClass="tarjeta" alignment="CENTER_LEFT" spacing="12">
         <FontIcon iconLiteral="fth-cpu" styleClass="icono-material"/>
@@ -13,13 +13,13 @@
             <Label text="NovaLCT en esta PC" styleClass="paso-titulo"/>
             <Label fx:id="lblRuta" styleClass="texto-suave" wrapText="true"/>
         </VBox>
-        <Button fx:id="btnAbrir" text="Abrir NovaLCT" minWidth="-Infinity" onAction="#abrir" styleClass="accent">
+        <Button fx:id="btnAbrir" text="Abrir NovaLCT" minWidth="-Infinity" onAction="#saDuJoErAbrir" styleClass="accent">
             <graphic><FontIcon iconLiteral="fth-external-link"/></graphic>
         </Button>
-        <Button text="Buscar NovaLCT.exe" minWidth="-Infinity" onAction="#buscar">
+        <Button text="Buscar NovaLCT.exe" minWidth="-Infinity" onAction="#saDuJoErBuscar">
             <graphic><FontIcon iconLiteral="fth-search"/></graphic>
         </Button>
-        <Button text="Archivos guardados" minWidth="-Infinity" onAction="#carpeta">
+        <Button text="Archivos guardados" minWidth="-Infinity" onAction="#saDuJoErCarpeta">
             <graphic><FontIcon iconLiteral="fth-folder"/></graphic>
         </Button>
     </HBox>
@@ -31,7 +31,7 @@
         <HBox spacing="8" alignment="CENTER_LEFT">
             <ComboBox fx:id="cbGrupo" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
             <CheckBox fx:id="chkInvertir" text="Invertir orden"/>
-            <Button fx:id="btnEscribir" text="Escribir en NovaLCT" minWidth="-Infinity" onAction="#escribir" styleClass="accent">
+            <Button fx:id="btnEscribir" text="Escribir en NovaLCT" minWidth="-Infinity" onAction="#saDuJoErEscribir" styleClass="accent">
                 <graphic><FontIcon iconLiteral="fth-edit-3"/></graphic>
             </Button>
         </HBox>

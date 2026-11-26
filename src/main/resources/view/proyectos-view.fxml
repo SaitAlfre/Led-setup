@@ -5,7 +5,7 @@
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.ejemplo.pantallasled.controller.ProyectosController"
+      fx:controller="com.ejemplo.pantallasled.controller.SaDuJoErProyectosController"
       styleClass="pagina" spacing="12">
     <HBox styleClass="fila-titulo" spacing="10">
         <Label text="Mis proyectos" styleClass="titulo-pagina"/>
@@ -16,14 +16,14 @@
         <placeholder><Label text="Todavía no hay proyectos guardados"/></placeholder>
     </TableView>
     <HBox spacing="8">
-        <Button text="Abrir en el diseñador" onAction="#abrir" styleClass="accent" fx:id="btnAbrir">
+        <Button text="Abrir en el diseñador" onAction="#saDuJoErAbrir" styleClass="accent" fx:id="btnAbrir">
             <graphic><FontIcon iconLiteral="fth-edit"/></graphic>
         </Button>
-        <Button text="Duplicar" onAction="#duplicar" fx:id="btnDuplicar">
+        <Button text="Duplicar" onAction="#saDuJoErDuplicar" fx:id="btnDuplicar">
             <graphic><FontIcon iconLiteral="fth-copy"/></graphic>
         </Button>
         <Region HBox.hgrow="ALWAYS"/>
-        <Button text="Eliminar" onAction="#eliminar" styleClass="danger" fx:id="btnEliminar">
+        <Button text="Eliminar" onAction="#saDuJoErEliminar" styleClass="danger" fx:id="btnEliminar">
             <graphic><FontIcon iconLiteral="fth-trash-2"/></graphic>
         </Button>
     </HBox>

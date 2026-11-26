@@ -6,7 +6,7 @@
 
 <!-- Paso 3: setear directo en la tarjeta, mostrando antes exactamente que se escribe -->
 <VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.ejemplo.pantallasled.controller.SeteoTarjetaController" styleClass="tarjeta" spacing="10">
+      fx:controller="com.ejemplo.pantallasled.controller.SaDuJoErSeteoTarjetaController" styleClass="tarjeta" spacing="10">
 
     <Label fx:id="lblEstadoSeteo" visible="false" managed="false"/>
 
@@ -21,22 +21,22 @@
               text="Entiendo que esta configuración todavía no se probó en hardware real y quiero probarla (no se guarda hasta que yo lo pida)."/>
 
     <HBox alignment="CENTER_LEFT" spacing="8">
-        <Button fx:id="btnSetear" text="Setear" minWidth="-Infinity" onAction="#setear" styleClass="accent,boton-grande">
+        <Button fx:id="btnSetear" text="Setear" minWidth="-Infinity" onAction="#saDuJoErSetear" styleClass="accent,boton-grande">
             <graphic><FontIcon iconLiteral="fth-play"/></graphic>
         </Button>
-        <Button fx:id="btnGuardarTarjeta" text="Guardar" minWidth="-Infinity" onAction="#guardar" disable="true" styleClass="boton-grande">
+        <Button fx:id="btnGuardarTarjeta" text="Guardar" minWidth="-Infinity" onAction="#saDuJoErGuardar" disable="true" styleClass="boton-grande">
             <graphic><FontIcon iconLiteral="fth-save"/></graphic>
             <tooltip><Tooltip text="Después de mirar la pantalla: deja el seteo grabado aunque se apague"/></tooltip>
         </Button>
         <Region HBox.hgrow="ALWAYS"/>
-        <Button fx:id="btnRestaurar" text="Restaurar…" minWidth="-Infinity" onAction="#restaurar" styleClass="flat">
+        <Button fx:id="btnRestaurar" text="Restaurar…" minWidth="-Infinity" onAction="#saDuJoErRestaurar" styleClass="flat">
             <graphic><FontIcon iconLiteral="fth-rotate-ccw"/></graphic>
         </Button>
-        <Button minWidth="-Infinity" onAction="#abrirRespaldos" styleClass="flat">
+        <Button minWidth="-Infinity" onAction="#saDuJoErAbrirRespaldos" styleClass="flat">
             <graphic><FontIcon iconLiteral="fth-folder"/></graphic>
             <tooltip><Tooltip text="Respaldos"/></tooltip>
         </Button>
-        <Button minWidth="-Infinity" onAction="#abrirRegistro" styleClass="flat">
+        <Button minWidth="-Infinity" onAction="#saDuJoErAbrirRegistro" styleClass="flat">
             <graphic><FontIcon iconLiteral="fth-file-text"/></graphic>
             <tooltip><Tooltip text="Registro de todo lo que se envió y recibió de la tarjeta"/></tooltip>
         </Button>

@@ -5,7 +5,7 @@
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.ejemplo.pantallasled.controller.CatalogoController"
+      fx:controller="com.ejemplo.pantallasled.controller.SaDuJoErCatalogoController"
       styleClass="pagina" spacing="8">
     <Label text="Catálogo" styleClass="titulo-pagina"/>
     <Label text="Los datos vienen de fichas técnicas típicas. Si tu proveedor usa otros valores, cámbialos aquí y todos los cálculos se actualizan." styleClass="texto-suave" wrapText="true"/>
@@ -46,15 +46,15 @@
                     <Label text="Archivo NovaLCT (.rcfgx)" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="13"/>
                     <HBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="13">
                         <TextField fx:id="mArchivo" editable="false" promptText="Opcional" HBox.hgrow="ALWAYS"/>
-                        <Button text="Elegir" onAction="#elegirArchivoModulo" minWidth="-Infinity"/>
-                        <Button text="Quitar" onAction="#quitarArchivoModulo" minWidth="-Infinity"/>
+                        <Button text="Elegir" onAction="#saDuJoErElegirArchivoModulo" minWidth="-Infinity"/>
+                        <Button text="Quitar" onAction="#saDuJoErQuitarArchivoModulo" minWidth="-Infinity"/>
                     </HBox>
                     </GridPane>
                     <HBox spacing="8">
-                        <Button text="Guardar" onAction="#guardarModulo" styleClass="accent"><graphic><FontIcon iconLiteral="fth-save"/></graphic></Button>
-                        <Button text="Nuevo" onAction="#nuevoModulo"><graphic><FontIcon iconLiteral="fth-plus"/></graphic></Button>
+                        <Button text="Guardar" onAction="#saDuJoErGuardarModulo" styleClass="accent"><graphic><FontIcon iconLiteral="fth-save"/></graphic></Button>
+                        <Button text="Nuevo" onAction="#saDuJoErNuevoModulo"><graphic><FontIcon iconLiteral="fth-plus"/></graphic></Button>
                         <Region HBox.hgrow="ALWAYS"/>
-                        <Button fx:id="btnEliminarModulo" text="Eliminar" onAction="#eliminarModulo" styleClass="danger"><graphic><FontIcon iconLiteral="fth-trash-2"/></graphic></Button>
+                        <Button fx:id="btnEliminarModulo" text="Eliminar" onAction="#saDuJoErEliminarModulo" styleClass="danger"><graphic><FontIcon iconLiteral="fth-trash-2"/></graphic></Button>
                     </HBox>
                 </VBox>
             </HBox>
@@ -80,10 +80,10 @@
                     <TextField fx:id="eEntradas" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
                     </GridPane>
                     <HBox spacing="8">
-                        <Button text="Guardar" onAction="#guardarEmisora" styleClass="accent"><graphic><FontIcon iconLiteral="fth-save"/></graphic></Button>
-                        <Button text="Nuevo" onAction="#nuevoEmisora"><graphic><FontIcon iconLiteral="fth-plus"/></graphic></Button>
+                        <Button text="Guardar" onAction="#saDuJoErGuardarEmisora" styleClass="accent"><graphic><FontIcon iconLiteral="fth-save"/></graphic></Button>
+                        <Button text="Nuevo" onAction="#saDuJoErNuevoEmisora"><graphic><FontIcon iconLiteral="fth-plus"/></graphic></Button>
                         <Region HBox.hgrow="ALWAYS"/>
-                        <Button fx:id="btnEliminarEmisora" text="Eliminar" onAction="#eliminarEmisora" styleClass="danger"><graphic><FontIcon iconLiteral="fth-trash-2"/></graphic></Button>
+                        <Button fx:id="btnEliminarEmisora" text="Eliminar" onAction="#saDuJoErEliminarEmisora" styleClass="danger"><graphic><FontIcon iconLiteral="fth-trash-2"/></graphic></Button>
                     </HBox>
                 </VBox>
             </HBox>
@@ -103,10 +103,10 @@
                     <TextField fx:id="rAlto" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
                     </GridPane>
                     <HBox spacing="8">
-                        <Button text="Guardar" onAction="#guardarReceptora" styleClass="accent"><graphic><FontIcon iconLiteral="fth-save"/></graphic></Button>
-                        <Button text="Nuevo" onAction="#nuevoReceptora"><graphic><FontIcon iconLiteral="fth-plus"/></graphic></Button>
+                        <Button text="Guardar" onAction="#saDuJoErGuardarReceptora" styleClass="accent"><graphic><FontIcon iconLiteral="fth-save"/></graphic></Button>
+                        <Button text="Nuevo" onAction="#saDuJoErNuevoReceptora"><graphic><FontIcon iconLiteral="fth-plus"/></graphic></Button>
                         <Region HBox.hgrow="ALWAYS"/>
-                        <Button fx:id="btnEliminarReceptora" text="Eliminar" onAction="#eliminarReceptora" styleClass="danger"><graphic><FontIcon iconLiteral="fth-trash-2"/></graphic></Button>
+                        <Button fx:id="btnEliminarReceptora" text="Eliminar" onAction="#saDuJoErEliminarReceptora" styleClass="danger"><graphic><FontIcon iconLiteral="fth-trash-2"/></graphic></Button>
                     </HBox>
                 </VBox>
             </HBox>

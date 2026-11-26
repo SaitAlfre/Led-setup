@@ -146,9 +146,9 @@ gabinetes) y fotos con distancia, ángulo y luz medidos.
 
 ```
 src/main/java/com/ejemplo/pantallasled/
-├── Launcher.java                 Punto de entrada (main)
-├── JavaFxApplication.java        Arranca Spring y carga main-view.fxml con controladores de Spring
-├── LedSetupApplication.java      @SpringBootApplication
+├── SaDuJoErLauncher.java                 Punto de entrada (main)
+├── SaDuJoErJavaFxApplication.java        Arranca Spring y carga main-view.fxml con controladores de Spring
+├── SaDuJoErLedSetupApplication.java      @SpringBootApplication
 ├── model/        Entidades JPA: Modulo, TarjetaEmisora, TarjetaReceptora, Proyecto
 │                 Enums: Ambiente, SentidoCableado, Esquina, NivelAlerta
 │                 Records de resultado: ResultadoPantalla, Gabinete, Alerta, PasoNovaLct

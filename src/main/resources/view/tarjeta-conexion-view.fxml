@@ -6,17 +6,17 @@
 
 <!-- Paso 1: buscar la tarjeta Novastar por USB (solo lectura). Diseño del prototipo aprobado (v21). -->
 <VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.ejemplo.pantallasled.controller.ConexionTarjetaController" spacing="12">
+      fx:controller="com.ejemplo.pantallasled.controller.SaDuJoErConexionTarjetaController" spacing="12">
 
     <Label text="Conecta el procesador por USB y pulsa Buscar." styleClass="subtitulo-simple"/>
 
     <HBox alignment="CENTER_LEFT" spacing="8" styleClass="tarjeta">
         <ComboBox fx:id="cbPuerto" HBox.hgrow="ALWAYS" maxWidth="Infinity" promptText="Conecta el cable USB"/>
-        <Button fx:id="btnActualizar" minWidth="-Infinity" onAction="#actualizarPuertos" styleClass="flat">
+        <Button fx:id="btnActualizar" minWidth="-Infinity" onAction="#saDuJoErActualizarPuertos" styleClass="flat">
             <graphic><FontIcon iconLiteral="fth-list"/></graphic>
             <tooltip><Tooltip text="Volver a listar los puertos USB"/></tooltip>
         </Button>
-        <Button fx:id="btnBuscar" text="Buscar" minWidth="-Infinity" onAction="#buscar" styleClass="accent,boton-grande">
+        <Button fx:id="btnBuscar" text="Buscar" minWidth="-Infinity" onAction="#saDuJoErBuscar" styleClass="accent,boton-grande">
             <graphic><FontIcon iconLiteral="fth-search"/></graphic>
             <tooltip><Tooltip text="Solo lee: envía la orden de descubrimiento (0x01000000 = 00) y lee. No cambia la pantalla. Cierra NovaLCT antes. (B / F5)"/></tooltip>
         </Button>
@@ -30,7 +30,7 @@
         <Label fx:id="lblFalloTexto" wrapText="true"/>
         <VBox fx:id="boxFalloPasos" spacing="3"/>
         <HBox>
-            <Button fx:id="btnReintentar" text="Buscar otra vez" onAction="#buscar" styleClass="accent"/>
+            <Button fx:id="btnReintentar" text="Buscar otra vez" onAction="#saDuJoErBuscar" styleClass="accent"/>
         </HBox>
     </VBox>
 

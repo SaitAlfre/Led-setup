@@ -7,7 +7,7 @@
 
 <!-- «Setear con foto»: detectar la pantalla con la camara y setearla sin dibujar (100 % sin internet) -->
 <VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.ejemplo.pantallasled.controller.CamaraController" styleClass="tarjeta" spacing="10">
+      fx:controller="com.ejemplo.pantallasled.controller.SaDuJoErCamaraController" styleClass="tarjeta" spacing="10">
 
     <Label fx:id="lblEstadoCamara" visible="false" managed="false"/>
 
@@ -15,7 +15,7 @@
         <Label text="Pantalla conocida" styleClass="etiqueta"/>
         <HBox alignment="CENTER_LEFT" spacing="8">
             <ComboBox fx:id="cbGuardadas" minWidth="300"/>
-            <Button fx:id="btnSetearGuardada" text="Setear esta pantalla" minWidth="-Infinity" onAction="#setearGuardada">
+            <Button fx:id="btnSetearGuardada" text="Setear esta pantalla" minWidth="-Infinity" onAction="#saDuJoErSetearGuardada">
                 <graphic><FontIcon iconLiteral="fth-zap"/></graphic>
                 <tooltip><Tooltip text="Sin numerar ni foto: aplica el mapa guardado en RAM; tú miras el LED y guardas"/></tooltip>
             </Button>
@@ -25,7 +25,7 @@
     <HBox alignment="CENTER_LEFT" spacing="8">
         <Label text="Pantalla LED:" styleClass="mini"/>
         <ComboBox fx:id="cbMonitorLed" minWidth="260"/>
-        <Button text="Identificar" minWidth="-Infinity" onAction="#identificarMonitores" styleClass="flat">
+        <Button text="Identificar" minWidth="-Infinity" onAction="#saDuJoErIdentificarMonitores" styleClass="flat">
             <graphic><FontIcon iconLiteral="fth-monitor"/></graphic>
             <tooltip><Tooltip text="Muestra 3 segundos el número de cada monitor. No escribe en la tarjeta."/></tooltip>
         </Button>
@@ -36,34 +36,34 @@
 
     <!-- Lo de todos los días: cuatro pasos en orden -->
     <FlowPane hgap="8" vgap="8">
-        <Button fx:id="btnNumerar" text="1  Numerar" minWidth="-Infinity" onAction="#numerar" styleClass="paso-camara">
+        <Button fx:id="btnNumerar" text="1  Numerar" minWidth="-Infinity" onAction="#saDuJoErNumerar" styleClass="paso-camara">
             <graphic><FontIcon iconLiteral="fth-hash"/></graphic>
             <tooltip><Tooltip text="Mapa temporal en RAM (con respaldo): cada gabinete muestra «P:01 #009» y su marca"/></tooltip>
         </Button>
-        <Button fx:id="btnAbrirFotos" text="2  Abrir foto…" minWidth="-Infinity" onAction="#abrirFotos" styleClass="paso-camara">
+        <Button fx:id="btnAbrirFotos" text="2  Abrir foto…" minWidth="-Infinity" onAction="#saDuJoErAbrirFotos" styleClass="paso-camara">
             <graphic><FontIcon iconLiteral="fth-image"/></graphic>
             <tooltip><Tooltip text="Puedes elegir varias a la vez, en cualquier orden; conviene que se crucen un poco"/></tooltip>
         </Button>
-        <Button fx:id="btnSetearMapa" text="3  Setear mapa" minWidth="-Infinity" onAction="#setearMapa" styleClass="paso-camara">
+        <Button fx:id="btnSetearMapa" text="3  Setear mapa" minWidth="-Infinity" onAction="#saDuJoErSetearMapa" styleClass="paso-camara">
             <graphic><FontIcon iconLiteral="fth-play"/></graphic>
         </Button>
-        <Button fx:id="btnGuardarCamara" text="4  Guardar" minWidth="-Infinity" onAction="#guardarTarjeta" styleClass="paso-camara">
+        <Button fx:id="btnGuardarCamara" text="4  Guardar" minWidth="-Infinity" onAction="#saDuJoErGuardarTarjeta" styleClass="paso-camara">
             <graphic><FontIcon iconLiteral="fth-save"/></graphic>
         </Button>
         <ProgressIndicator fx:id="progresoCamara" visible="false" managed="false" prefWidth="22" prefHeight="22"/>
     </FlowPane>
     <FlowPane hgap="8" vgap="8">
-        <Button fx:id="btnCancelarCamara" text="Cancelar y restaurar" minWidth="-Infinity" onAction="#cancelarYRestaurar" styleClass="flat">
+        <Button fx:id="btnCancelarCamara" text="Cancelar y restaurar" minWidth="-Infinity" onAction="#saDuJoErCancelarYRestaurar" styleClass="flat">
             <graphic><FontIcon iconLiteral="fth-rotate-ccw"/></graphic>
         </Button>
-        <Button text="Limpiar fotos" minWidth="-Infinity" onAction="#limpiarFotos" styleClass="flat">
+        <Button text="Limpiar fotos" minWidth="-Infinity" onAction="#saDuJoErLimpiarFotos" styleClass="flat">
             <graphic><FontIcon iconLiteral="fth-trash-2"/></graphic>
         </Button>
-        <Button text="Cerrar video del LED" minWidth="-Infinity" onAction="#cerrarVideoLed" styleClass="flat">
+        <Button text="Cerrar video del LED" minWidth="-Infinity" onAction="#saDuJoErCerrarVideoLed" styleClass="flat">
             <graphic><FontIcon iconLiteral="fth-x-square"/></graphic>
             <tooltip><Tooltip text="Cierra la ventana de numeración/comprobación del monitor de la emisora (igual que Esc). No escribe en la tarjeta."/></tooltip>
         </Button>
-        <Button fx:id="btnGuardarPantalla" text="Recordar pantalla…" minWidth="-Infinity" onAction="#guardarPantalla" styleClass="flat">
+        <Button fx:id="btnGuardarPantalla" text="Recordar pantalla…" minWidth="-Infinity" onAction="#saDuJoErGuardarPantalla" styleClass="flat">
             <graphic><FontIcon iconLiteral="fth-bookmark"/></graphic>
         </Button>
     </FlowPane>
@@ -80,11 +80,11 @@
             <HBox alignment="CENTER_LEFT" spacing="8">
                 <Label text="Webcam:" styleClass="mini"/>
                 <ComboBox fx:id="cbWebcam" minWidth="110"/>
-                <Button fx:id="btnWebcam" text="Fotos con webcam" minWidth="-Infinity" onAction="#fotosWebcam">
+                <Button fx:id="btnWebcam" text="Fotos con webcam" minWidth="-Infinity" onAction="#saDuJoErFotosWebcam">
                     <graphic><FontIcon iconLiteral="fth-aperture"/></graphic>
                     <tooltip><Tooltip text="Ráfaga de 5 fotos con distinto gris; basta con que cada marca se vea en una"/></tooltip>
                 </Button>
-                <Button fx:id="btnDestello" text="Buscar faltantes (destello)" minWidth="-Infinity" onAction="#buscarConDestello">
+                <Button fx:id="btnDestello" text="Buscar faltantes (destello)" minWidth="-Infinity" onAction="#saDuJoErBuscarConDestello">
                     <graphic><FontIcon iconLiteral="fth-sun"/></graphic>
                     <tooltip><Tooltip text="Con la webcam quieta: enciende solo el gabinete que falta y ve dónde se prendió"/></tooltip>
                 </Button>

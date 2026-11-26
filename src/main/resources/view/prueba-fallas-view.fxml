@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import com.ejemplo.pantallasled.ui.MapaCableado?>
+<?import com.ejemplo.pantallasled.ui.SaDuJoErMapaCableado?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <HBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.ejemplo.pantallasled.controller.PruebaFallasController"
+      fx:controller="com.ejemplo.pantallasled.controller.SaDuJoErPruebaFallasController"
       styleClass="contenido-tab" spacing="12">
 
     <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="transparente" minWidth="360" prefWidth="360">
@@ -25,17 +25,17 @@
                 <Label text="Monitor que va a la emisora" styleClass="etiqueta"/>
                 <ComboBox fx:id="cbMonitor" maxWidth="Infinity"/>
                 <VBox fx:id="boxControles" spacing="8">
-                    <Button text="Patrón de números" onAction="#patronNumeros" styleClass="accent" maxWidth="Infinity">
+                    <Button text="Patrón de números" onAction="#saDuJoErPatronNumeros" styleClass="accent" maxWidth="Infinity">
                         <graphic><FontIcon iconLiteral="fth-hash"/></graphic>
                     </Button>
-                    <Button text="Recorrido gabinete por gabinete" onAction="#patronRecorrido" maxWidth="Infinity">
+                    <Button text="Recorrido gabinete por gabinete" onAction="#saDuJoErPatronRecorrido" maxWidth="Infinity">
                         <graphic><FontIcon iconLiteral="fth-git-commit"/></graphic>
                     </Button>
                     <HBox spacing="6">
-                        <Button text="Anterior" onAction="#anterior" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <Button text="Anterior" onAction="#saDuJoErAnterior" HBox.hgrow="ALWAYS" maxWidth="Infinity">
                             <graphic><FontIcon iconLiteral="fth-chevron-left"/></graphic>
                         </Button>
-                        <Button text="Siguiente" onAction="#siguiente" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <Button text="Siguiente" onAction="#saDuJoErSiguiente" HBox.hgrow="ALWAYS" maxWidth="Infinity">
                             <graphic><FontIcon iconLiteral="fth-chevron-right"/></graphic>
                         </Button>
                         <ToggleButton fx:id="tgAuto" text="Auto" minWidth="-Infinity">
@@ -44,12 +44,12 @@
                     </HBox>
                     <Label text="Colores sólidos (módulos sin un color o fuentes que se apagan)" styleClass="etiqueta" wrapText="true"/>
                     <HBox spacing="6">
-                        <Button text="Rojo" onAction="#rojo" styleClass="color-rojo" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                        <Button text="Verde" onAction="#verde" styleClass="color-verde" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                        <Button text="Azul" onAction="#azul" styleClass="color-azul" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                        <Button text="Blanco" onAction="#blanco" styleClass="color-blanco" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Button text="Rojo" onAction="#saDuJoErRojo" styleClass="color-rojo" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Button text="Verde" onAction="#saDuJoErVerde" styleClass="color-verde" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Button text="Azul" onAction="#saDuJoErAzul" styleClass="color-azul" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Button text="Blanco" onAction="#saDuJoErBlanco" styleClass="color-blanco" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
                     </HBox>
-                    <Button text="Cerrar patrón (Esc)" onAction="#cerrarPatron" maxWidth="Infinity">
+                    <Button text="Cerrar patrón (Esc)" onAction="#saDuJoErCerrarPatron" maxWidth="Infinity">
                         <graphic><FontIcon iconLiteral="fth-x"/></graphic>
                     </Button>
                 </VBox>
@@ -62,12 +62,12 @@
         <HBox styleClass="fila-titulo">
             <Label text="3. Marca lo que ves en la pantalla" styleClass="titulo-seccion"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Button text="Limpiar marcas" onAction="#limpiar">
+            <Button text="Limpiar marcas" onAction="#saDuJoErLimpiar">
                 <graphic><FontIcon iconLiteral="fth-rotate-ccw"/></graphic>
             </Button>
         </HBox>
         <Label text="Haz clic en un gabinete para cambiar su marca: bien → apagado (X roja) → colores raros (rayas). Vista de frente." styleClass="texto-suave" wrapText="true"/>
-        <MapaCableado fx:id="mapaFallas" VBox.vgrow="ALWAYS" minHeight="260"/>
+        <SaDuJoErMapaCableado fx:id="mapaFallas" VBox.vgrow="ALWAYS" minHeight="260"/>
         <Label text="Diagnóstico" styleClass="titulo-seccion"/>
         <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="transparente" prefHeight="190" minHeight="120">
             <VBox fx:id="boxDiagnostico" spacing="8"/>
